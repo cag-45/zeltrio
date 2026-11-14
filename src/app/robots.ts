@@ -15,6 +15,17 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
       {
+        userAgent: "Googlebot-Image",
+        allow: [
+          "/",
+          "/favicon.ico",
+          "/*.ico",
+          "/*.png",
+          "/*.svg",
+          "/images/",
+        ],
+      },
+      {
         userAgent: "Bingbot",
         allow: "/",
         disallow: ["/api/"],

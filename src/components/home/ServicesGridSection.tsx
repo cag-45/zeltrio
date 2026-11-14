@@ -238,11 +238,14 @@ export function ServicesGridSection() {
           <div className="flex flex-col justify-center lg:col-span-6">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#CBD5E1] bg-white shadow-md">
               <Image
+                key={activeService.id}
                 src={activeService.imagePath}
                 alt={activeService.imageAlt}
                 fill
+                unoptimized
+                priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain"
+                className="object-contain p-2 transition-opacity duration-150"
               />
             </div>
             <p className="mt-2 text-center text-xs text-[#64748B]">

@@ -46,6 +46,7 @@ export function BrandLogo({ size = "sm", priority = false, showText = false }: B
               width={dimensions.px}
               height={dimensions.px}
               priority={priority}
+              unoptimized
               sizes={`${dimensions.px}px`}
               onError={() => setImageUnavailable(true)}
               className="h-full w-full object-cover"

@@ -15,10 +15,20 @@ export function HeroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Direct, Non-AI Value Proposition */}
           <div className="text-left lg:col-span-6">
-            {/* Enterprise Tag */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-[#102A43]">
-              <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
-              <span>{siteConfig.legalName}</span>
+            {/* Enterprise Tag with Official Logo Emblem */}
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#CBD5E1] bg-[#F8FAFC] py-1 pl-1.5 pr-4 text-xs font-bold tracking-wider text-[#102A43]">
+              <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-[#93C5FD] bg-white shadow-xs">
+                <Image
+                  src="/images/zeltrio-logo.jpg"
+                  alt="Zeltrio Digital Services Emblem"
+                  width={24}
+                  height={24}
+                  unoptimized
+                  priority
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <span className="uppercase">{siteConfig.legalName}</span>
               <span className="text-[#94A3B8]">|</span>
               <span className="text-[#2563EB]">Modern Enterprise Technology</span>
             </div>
@@ -113,6 +123,7 @@ export function HeroSection() {
                     alt="Zeltrio Enterprise Web Application and Mobile Booking Interface Showcase"
                     fill
                     priority
+                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-contain"
                   />
