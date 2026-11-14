@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="100%" height="100%" fill="none">
+  <defs>
+    <filter id="clinicShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#102a43" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <g transform="translate(30, 24)" filter="url(#clinicShadow)">
+    <!-- Desktop Browser Window -->
+    <rect width="520" height="470" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    
+    <!-- Browser Top Bar -->
+    <rect width="520" height="38" rx="10" fill="#102a43"/>
+    <circle cx="18" cy="19" r="4.5" fill="#ef4444"/>
+    <circle cx="32" cy="19" r="4.5" fill="#f59e0b"/>
+    <circle cx="46" cy="19" r="4.5" fill="#10b981"/>
+    <rect x="70" y="8" width="300" height="22" rx="4" fill="#1e3a5f"/>
+    <text x="82" y="23" font-family="'Inter', sans-serif" font-size="11" fill="#cbd5e1">https://apexdentalclinic.com/book-appointment</text>
+
+    <!-- Clinic Website Header -->
+    <rect x="0" y="38" width="520" height="48" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <circle cx="28" cy="62" r="10" fill="#2563eb"/>
+    <text x="24" y="66" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="700" fill="#ffffff">A</text>
+    <text x="46" y="66" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#102a43">Apex Dental &amp; Surgical Care</text>
+    <rect x="400" y="50" width="104" height="24" rx="4" fill="#2563eb"/>
+    <text x="412" y="66" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#ffffff">Book Now</text>
+
+    <!-- Content: Treatment Selection & Calendar -->
+    <g transform="translate(20, 100)">
+      <text x="0" y="16" font-family="'IBM Plex Sans', sans-serif" font-size="15" font-weight="700" fill="#102a43">Select Treatment &amp; Specialist</text>
+      <text x="0" y="34" font-family="'Inter', sans-serif" font-size="11" fill="#64748b">Verified slot booking with automated WhatsApp confirmation.</text>
+
+      <!-- 3 Treatment Cards -->
+      <g transform="translate(0, 48)">
+        <rect width="150" height="96" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="14" y="24" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#1e40af">Root Canal Therapy</text>
+        <text x="14" y="42" font-family="'Inter', sans-serif" font-size="10" fill="#64748b">60 Min · Dr. Ananya</text>
+        <text x="14" y="64" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="700" fill="#102a43">₹3,500</text>
+        <rect x="14" y="72" width="70" height="16" rx="3" fill="#2563eb"/>
+        <text x="20" y="84" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#ffffff">Selected ✓</text>
+
+        <rect x="165" y="0" width="150" height="96" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="179" y="24" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#102a43">Invisalign Scan</text>
+        <text x="179" y="42" font-family="'Inter', sans-serif" font-size="10" fill="#64748b">45 Min · Dr. Verma</text>
+        <text x="179" y="64" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="700" fill="#102a43">Free Eval</text>
+        <rect x="179" y="72" width="60" height="16" rx="3" fill="#f1f5f9"/>
+        <text x="187" y="84" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#475569">Choose</text>
+
+        <rect x="330" y="0" width="150" height="96" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="344" y="24" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#102a43">Laser Teeth Whitening</text>
+        <text x="344" y="42" font-family="'Inter', sans-serif" font-size="10" fill="#64748b">30 Min · Dental Hygienist</text>
+        <text x="344" y="64" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="700" fill="#102a43">₹2,800</text>
+        <rect x="344" y="72" width="60" height="16" rx="3" fill="#f1f5f9"/>
+        <text x="352" y="84" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#475569">Choose</text>
+      </g>
+
+      <!-- Calendar & Time Slot Picker -->
+      <g transform="translate(0, 160)">
+        <text x="0" y="16" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#102a43">Available Slots (Today &amp; Tomorrow)</text>
+        <g transform="translate(0, 26)">
+          <rect width="80" height="32" rx="4" fill="#2563eb"/>
+          <text x="16" y="21" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#ffffff">03:30 PM</text>
+
+          <rect x="92" y="0" width="80" height="32" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="108" y="21" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">04:15 PM</text>
+
+          <rect x="184" y="0" width="80" height="32" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="200" y="21" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">05:00 PM</text>
+
+          <rect x="276" y="0" width="80" height="32" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="292" y="21" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">06:30 PM</text>
+
+          <rect x="368" y="0" width="112" height="32" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+          <text x="380" y="21" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#1e40af">+ More Dates</text>
+        </g>
+      </g>
+
+      <!-- Verified Patient Form -->
+      <g transform="translate(0, 240)">
+        <rect width="480" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="16" y="24" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#102a43">Patient Contact for WhatsApp Confirmation</text>
+        <rect x="16" y="34" width="220" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="26" y="52" font-family="'Inter', sans-serif" font-size="11" fill="#102a43">Rohan Verma (98490-12345)</text>
+
+        <rect x="250" y="34" width="214" height="28" rx="4" fill="#059669"/>
+        <text x="272" y="52" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#ffffff">Confirm Booking in 1 Tap</text>
+      </g>
+    </g>
+
+    <!-- RIGHT: MOBILE VIEW WITH WHATSAPP CONFIRMATION (Overlaid) -->
+    <g transform="translate(540, 30)">
+      <rect width="170" height="410" rx="24" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+      <rect x="6" y="6" width="158" height="398" rx="18" fill="#ffffff"/>
+
+      <!-- WhatsApp Header -->
+      <rect x="6" y="6" width="158" height="46" rx="18" fill="#075e54"/>
+      <circle cx="24" cy="30" r="10" fill="#128c7e"/>
+      <text x="20" y="34" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="700" fill="#ffffff">A</text>
+      <text x="40" y="28" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#ffffff">Apex Clinic</text>
+      <text x="40" y="40" font-family="'Inter', sans-serif" font-size="8" fill="#a7f3d0">Verified Business Account</text>
+
+      <!-- Message bubble -->
+      <rect x="14" y="64" width="142" height="140" rx="8" fill="#dcf8c6"/>
+      <text x="22" y="82" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#102a43">✅ Appointment Confirmed</text>
+      <text x="22" y="98" font-family="'Inter', sans-serif" font-size="9" fill="#334155">Hi Rohan, your booking for Root Canal with Dr. Ananya is locked for:</text>
+      <text x="22" y="122" font-family="'IBM Plex Sans', sans-serif" font-size="10" font-weight="700" fill="#075e54">Today at 3:30 PM</text>
+      <text x="22" y="138" font-family="'Inter', sans-serif" font-size="8" fill="#475569">Location: Banjara Hills, Rd 12</text>
+      <text x="22" y="156" font-family="'Inter', sans-serif" font-size="8" font-weight="600" fill="#0066cc">📍 View Map Directions</text>
+      <text x="22" y="174" font-family="'Inter', sans-serif" font-size="8" font-weight="600" fill="#0066cc">📅 Add to Google Calendar</text>
+      <text x="110" y="196" font-family="'Inter', sans-serif" font-size="8" fill="#64748b">12:42 PM ✓✓</text>
+
+      <!-- Mobile Metrics Card -->
+      <rect x="14" y="220" width="142" height="100" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="22" y="238" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#1e40af">Verified Case Metrics</text>
+      <text x="22" y="258" font-family="'IBM Plex Sans', sans-serif" font-size="16" font-weight="700" fill="#059669">+185%</text>
+      <text x="22" y="272" font-family="'Inter', sans-serif" font-size="8" fill="#64748b">Patient Bookings Lift</text>
+      <text x="22" y="292" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="700" fill="#102a43">0.8s LCP</text>
+      <text x="22" y="306" font-family="'Inter', sans-serif" font-size="8" fill="#64748b">Mobile Load Speed</text>
+
+      <rect x="24" y="336" width="122" height="26" rx="4" fill="#102a43"/>
+      <text x="36" y="352" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#ffffff">Live Case Study →</text>
+    </g>
+  </g>
+</svg>

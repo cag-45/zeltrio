@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="100%" height="100%" fill="none">
+  <defs>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#102a43" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <g transform="translate(30, 24)" filter="url(#cardShadow)">
+    <rect width="740" height="470" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- Top GSC style header -->
+    <rect width="740" height="54" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <!-- Logo & title -->
+    <rect x="24" y="16" width="24" height="24" rx="4" fill="#2563eb"/>
+    <text x="31" y="32" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#ffffff">G</text>
+    <text x="56" y="32" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="700" fill="#102a43">Search Performance Audit</text>
+    <rect x="240" y="16" width="150" height="24" rx="4" fill="#f1f5f9"/>
+    <text x="252" y="32" font-family="'Inter', sans-serif" font-size="11" fill="#475569">Type: Web search results</text>
+    <rect x="402" y="16" width="120" height="24" rx="4" fill="#f1f5f9"/>
+    <text x="414" y="32" font-family="'Inter', sans-serif" font-size="11" fill="#475569">Date: Last 3 months</text>
+
+    <!-- 4 GSC Metric KPI Cards -->
+    <!-- Total Clicks -->
+    <rect x="24" y="74" width="164" height="74" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="36" y="96" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#1e40af">Total clicks</text>
+    <text x="36" y="128" font-family="'IBM Plex Sans', sans-serif" font-size="24" font-weight="700" fill="#1e3a8a">34.2K</text>
+    <text x="120" y="126" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#059669">+84.1%</text>
+
+    <!-- Total Impressions -->
+    <rect x="200" y="74" width="164" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="212" y="96" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#475569">Total impressions</text>
+    <text x="212" y="128" font-family="'IBM Plex Sans', sans-serif" font-size="24" font-weight="700" fill="#102a43">528K</text>
+    <text x="296" y="126" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#059669">+112%</text>
+
+    <!-- Average CTR -->
+    <rect x="376" y="74" width="164" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="388" y="96" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#475569">Average CTR</text>
+    <text x="388" y="128" font-family="'IBM Plex Sans', sans-serif" font-size="24" font-weight="700" fill="#102a43">6.48%</text>
+    <text x="472" y="126" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#059669">+2.1%</text>
+
+    <!-- Average Position -->
+    <rect x="552" y="74" width="164" height="74" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+    <text x="564" y="96" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#065f46">Average position</text>
+    <text x="564" y="128" font-family="'IBM Plex Sans', sans-serif" font-size="24" font-weight="700" fill="#047857">2.4</text>
+    <text x="636" y="126" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#059669">Page 1</text>
+
+    <!-- Growth Graph -->
+    <g transform="translate(24, 164)">
+      <rect width="692" height="150" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <!-- Grid lines -->
+      <line x1="20" y1="36" x2="672" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="20" y1="72" x2="672" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="20" y1="108" x2="672" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+      
+      <!-- Growth curves: Blue for clicks, Teal for position -->
+      <path d="M 30 118 Q 120 110 200 95 T 380 72 T 520 44 T 660 22" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="660" cy="22" r="5" fill="#2563eb"/>
+      
+      <text x="30" y="24" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#1e3a8a">Clicks &amp; Impressions Trend</text>
+      <text x="580" y="24" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#059669">Continuous Uptrend</text>
+    </g>
+
+    <!-- Top Ranked Keywords Table -->
+    <g transform="translate(24, 330)">
+      <rect width="692" height="120" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+      
+      <!-- Table Header -->
+      <rect width="692" height="30" rx="8" fill="#f1f5f9"/>
+      <text x="20" y="20" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569">Target High-Intent Search Query</text>
+      <text x="360" y="20" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569">Monthly Clicks</text>
+      <text x="490" y="20" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569">Impressions</text>
+      <text x="600" y="20" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569">Google Rank</text>
+
+      <!-- Row 1 -->
+      <text x="20" y="52" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#102a43">specialist dental clinic hyderabad</text>
+      <text x="360" y="52" font-family="'Inter', sans-serif" font-size="11" fill="#475569">1,842</text>
+      <text x="490" y="52" font-family="'Inter', sans-serif" font-size="11" fill="#475569">18,400</text>
+      <rect x="600" y="38" width="54" height="20" rx="4" fill="#ecfdf5"/>
+      <text x="616" y="52" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">#1</text>
+
+      <!-- Row 2 -->
+      <line x1="10" y1="64" x2="682" y2="64" stroke="#f1f5f9" stroke-width="1"/>
+      <text x="20" y="82" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#102a43">b2b industrial packaging machinery</text>
+      <text x="360" y="82" font-family="'Inter', sans-serif" font-size="11" fill="#475569">1,210</text>
+      <text x="490" y="82" font-family="'Inter', sans-serif" font-size="11" fill="#475569">14,250</text>
+      <rect x="600" y="68" width="54" height="20" rx="4" fill="#ecfdf5"/>
+      <text x="616" y="82" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">#2</text>
+
+      <!-- Row 3 -->
+      <line x1="10" y1="94" x2="682" y2="94" stroke="#f1f5f9" stroke-width="1"/>
+      <text x="20" y="110" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#102a43">commercial tax advisory consultants</text>
+      <text x="360" y="110" font-family="'Inter', sans-serif" font-size="11" fill="#475569">984</text>
+      <text x="490" y="110" font-family="'Inter', sans-serif" font-size="11" fill="#475569">11,800</text>
+      <rect x="600" y="96" width="54" height="20" rx="4" fill="#ecfdf5"/>
+      <text x="616" y="110" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">#1</text>
+    </g>
+  </g>
+</svg>

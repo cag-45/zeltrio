@@ -17,13 +17,16 @@ export const siteConfig = {
   brandName: "Zeltrio",
   legalName: "Zeltrio Digital Services",
   subtitle: "Digital Services",
-  tagline: "Accelerate Your Business Growth",
-  taglineParts: ["Create", "Grow", "Go Digital"] as const,
-  taglineText: "Accelerate Your Business Growth",
+  tagline: "Create • Innovate • Grow",
+  taglineParts: ["Create", "Innovate", "Grow"] as const,
+  taglineText: "Create • Innovate • Grow",
   description:
     "Zeltrio Digital Services delivers high-speed Website Development, SEO Services, Digital Marketing, Creator Launch Journeys, and Business Automation engineered to accelerate your business growth.",
   url: rawSiteUrl.replace(/\/+$/, ""),
   locale: "en_US",
+  // Google Analytics 4 (GA4) Measurement ID (e.g. G-XXXXXXXXXX)
+  // PASTE YOUR MEASUREMENT ID HERE (or set NEXT_PUBLIC_GA_MEASUREMENT_ID in .env.local)
+  gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "",
   gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-TBXZCSRF",
   contactEmail: primaryEmail,
   ccEmail,
@@ -33,7 +36,7 @@ export const siteConfig = {
   businessCity: process.env.NEXT_PUBLIC_BUSINESS_CITY || "Hyderabad",
   businessRegion: process.env.NEXT_PUBLIC_BUSINESS_REGION || "Telangana",
   businessCountry: process.env.NEXT_PUBLIC_BUSINESS_COUNTRY || "India",
-  logoPath: "/images/zeltrio-logo.jpg",
+  logoPath: "/images/zeltrio-logo.svg",
   heroBackgroundPath: "/images/hero-team-working.jpg",
   studioBackgroundPath: "/images/studio-collaboration-bg.jpg",
   socialLinks: [

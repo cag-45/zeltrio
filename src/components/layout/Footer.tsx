@@ -1,139 +1,145 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
-import { servicesData } from "@/data/services";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { SocialLogoButtons } from "@/components/brand/SocialLogoButtons";
-import { MagneticLink } from "@/components/ui/MagneticLink";
 
 export function Footer() {
-  const pathname = usePathname();
-
-  if (pathname?.startsWith("/demos")) {
-    return null;
-  }
-
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="relative z-10 border-t border-rule bg-navy-deep/90 backdrop-blur-xl text-ink">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-zeltrio/55 to-transparent"
-      />
-
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="text-left lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-4">
+    <footer className="border-t border-[#1E3A5F] bg-[#102A43] text-[#F8FAFC]">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+          {/* Brand Column */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-3">
               <BrandLogo size="md" />
               <div>
-                <p className="font-display text-xl font-bold tracking-tight text-ink">
+                <span className="font-display text-xl font-bold tracking-tight text-white">
                   {siteConfig.brandName}
-                </p>
-                <p className="text-sm font-semibold text-zeltrio-bright">
+                </span>
+                <span className="block text-[11px] font-semibold tracking-wider uppercase text-[#94A3B8]">
                   {siteConfig.subtitle}
-                </p>
+                </span>
               </div>
-            </Link>
+            </div>
 
-            <p className="mt-5 text-xs font-bold tracking-widest uppercase text-gold">
-              {siteConfig.tagline}
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#94A3B8]">
+              We engineer custom Next.js web applications, execute data-backed SEO
+              search architecture, and build automated lead pipelines with 100% code
+              ownership. Direct, transparent deliverables for businesses ready to scale.
             </p>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-slate">
-              {siteConfig.description}
-            </p>
-
-            <div className="mt-6 flex items-center gap-3">
-              <SocialLogoButtons size="md" />
+            <div className="mt-6 flex items-center gap-3 text-xs text-[#94A3B8]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1E3A5F] px-3 py-1 font-semibold text-[#60A5FA]">
+                <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+                Direct Senior Engineering
+              </span>
+              <span>•</span>
+              <span>Zero Agency Lock-In</span>
             </div>
           </div>
 
-          <div className="grid gap-8 text-left sm:grid-cols-3 lg:col-span-8">
-            <div>
-              <h2 className="text-xs font-bold tracking-widest uppercase text-gold">
-                Services
-              </h2>
-              <ul className="mt-4 space-y-3">
-                {servicesData.map((service) => (
-                  <li key={service.slug}>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="text-sm font-medium text-slate transition-colors hover:text-ink"
-                    >
-                      {service.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Services Column */}
+          <div>
+            <p className="font-display text-sm font-bold tracking-wider uppercase text-white">
+              Core Services
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#94A3B8]">
+              <li>
+                <Link href="/services/website-development" className="hover:text-white transition-colors">
+                  Web Application Development
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/seo-services" className="hover:text-white transition-colors">
+                  Technical &amp; Local SEO
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/digital-marketing" className="hover:text-white transition-colors">
+                  Performance Marketing
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/business-automation" className="hover:text-white transition-colors">
+                  Business Process Automation
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-            <div>
-              <h2 className="text-xs font-bold tracking-widest uppercase text-gold">
-                Company
-              </h2>
-              <ul className="mt-4 space-y-3">
-                {siteConfig.primaryNavigation.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-sm font-medium text-slate transition-colors hover:text-ink"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Case Studies Column */}
+          <div>
+            <p className="font-display text-sm font-bold tracking-wider uppercase text-white">
+              Case Studies
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#94A3B8]">
+              <li>
+                <Link href="/#case-studies" className="hover:text-white transition-colors">
+                  Apex Healthcare Portal
+                </Link>
+              </li>
+              <li>
+                <Link href="/#case-studies" className="hover:text-white transition-colors">
+                  Nexus Industrial B2B RFQ
+                </Link>
+              </li>
+              <li>
+                <Link href="/#case-studies" className="hover:text-white transition-colors">
+                  Lumina D2C Storefront
+                </Link>
+              </li>
+              <li>
+                <Link href="/#case-studies" className="hover:text-white transition-colors">
+                  Vantage Advisory Pipeline
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-            <div>
-              <h2 className="text-xs font-bold tracking-widest uppercase text-gold">
-                Inquiry Desk
-              </h2>
-              <ul className="mt-4 space-y-3 text-sm text-slate">
-                <li className="font-medium text-ink">
-                  {siteConfig.businessCity}, {siteConfig.businessCountry}
-                </li>
-                {siteConfig.inquiryEmails.map((email) => (
-                  <li key={email}>
-                    <a
-                      href={`mailto:${email}`}
-                      className="wrap-anywhere font-medium transition-colors hover:text-zeltrio-bright"
-                    >
-                      {email}
-                    </a>
-                  </li>
-                ))}
-                <li className="pt-2">
-                  <MagneticLink
-                    href="/contact?topic=website-audit"
-                    className="btn-primary w-full px-4 py-2.5 text-xs uppercase tracking-wider"
-                  >
-                    Free Website Audit
-                  </MagneticLink>
-                </li>
-              </ul>
-            </div>
+          {/* Contact Column */}
+          <div>
+            <p className="font-display text-sm font-bold tracking-wider uppercase text-white">
+              Get in Touch
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#94A3B8]">
+              <li>
+                <a
+                  href="mailto:contact@zeltriodigital.online"
+                  className="hover:text-white transition-colors font-medium text-[#60A5FA]"
+                >
+                  contact@zeltriodigital.online
+                </a>
+              </li>
+              <li className="text-xs text-[#94A3B8]">
+                Hyderabad, Telangana, India
+              </li>
+              <li className="pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#2563EB] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
+                >
+                  Book Discovery Call →
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-rule pt-8 text-xs text-muted sm:flex-row sm:items-center">
+        {/* Bottom Bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#1E3A5F] pt-8 text-xs text-[#94A3B8] sm:flex-row">
           <p>
-            Copyright {currentYear} {siteConfig.legalName}. All Rights Reserved.
+            © {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.
           </p>
-          <div className="flex flex-wrap gap-6">
-            {siteConfig.legalNavigation.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="font-medium transition-colors hover:text-ink"
-              >
-                {item.label}
-              </Link>
-            ))}
+
+          <div className="flex items-center gap-6">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-of-service" className="hover:text-white transition-colors">
+              Terms of Service
+            </Link>
+            <Link href="/process" className="hover:text-white transition-colors">
+              Engineering SLA
+            </Link>
           </div>
         </div>
       </div>

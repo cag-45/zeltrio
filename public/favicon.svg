@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
+  <defs>
+    <!-- Crisp White Circular Background -->
+    <linearGradient id="badgeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0f5fc"/>
+    </linearGradient>
+
+    <!-- Deep Navy Gradient -->
+    <linearGradient id="favNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a2552"/>
+      <stop offset="100%" stop-color="#021430"/>
+    </linearGradient>
+
+    <!-- Cobalt Azure Gradient -->
+    <linearGradient id="favAzure" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a6ff"/>
+      <stop offset="60%" stop-color="#0077e6"/>
+      <stop offset="100%" stop-color="#004ca3"/>
+    </linearGradient>
+
+    <!-- Orbit Swoosh Gradient -->
+    <linearGradient id="favOrbit" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#004ca3"/>
+      <stop offset="40%" stop-color="#0084ff"/>
+      <stop offset="80%" stop-color="#00b4d8"/>
+      <stop offset="100%" stop-color="#005bb5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circular White Emblem Badge -->
+  <circle cx="64" cy="64" r="60" fill="url(#badgeBg)"/>
+
+  <!-- Outer Stylized Rings -->
+  <path d="M 18 48 A 52 52 0 0 1 110 42" fill="none" stroke="url(#favAzure)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 110 80 A 52 52 0 0 1 18 86" fill="none" stroke="url(#favAzure)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 10 64 A 55 55 0 0 1 88 12" fill="none" stroke="#041b3d" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 118 64 A 55 55 0 0 1 40 116" fill="none" stroke="#041b3d" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Tech Pixels (Top-Right) -->
+  <rect x="82" y="24" width="7" height="7" rx="1.5" fill="#0084ff"/>
+  <rect x="91" y="20" width="7" height="7" rx="1.5" fill="#005bb5"/>
+  <rect x="96" y="26" width="7" height="7" rx="1.5" fill="#031f47"/>
+  <rect x="89" y="31" width="7" height="7" rx="1.5" fill="#004085"/>
+
+  <!-- Stylized Monogram Z -->
+  <path d="M 38 34 L 84 34 L 84 43 L 56 43 L 84 76 L 84 84 L 35 84 L 35 75 L 66 75 L 38 42 Z" fill="url(#favNavy)"/>
+  
+  <!-- Diagonal Facet Accent on Z -->
+  <path d="M 56 43 L 84 43 L 84 76 L 73 63 L 56 43 Z" fill="url(#favAzure)" opacity="0.9"/>
+  <path d="M 38 34 L 84 34 L 74 39 L 46 39 Z" fill="#0077e6" opacity="0.5"/>
+
+  <!-- Dynamic Orbit Swoosh Ring wrapping around Z -->
+  <ellipse cx="64" cy="59" rx="43" ry="14" fill="none" stroke="url(#favOrbit)" stroke-width="4" stroke-linecap="round" transform="rotate(-21 64 59)"/>
+
+  <!-- Subtle Cyan Energy Spark -->
+  <circle cx="94" cy="46" r="3" fill="#00a6ff"/>
+</svg>

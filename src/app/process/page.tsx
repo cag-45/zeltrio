@@ -1,24 +1,22 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
 import { processPhases } from "@/data/process";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/schema";
-import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { MethodologySection } from "@/components/home/MethodologySection";
+import { StandardsSection } from "@/components/home/StandardsSection";
 import { CallToActionSection } from "@/components/home/CallToActionSection";
-import { RevealOnScroll } from "@/components/ui/InteractiveMotion";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Our Delivery Process",
+  title: "Engineering Delivery Process & Milestones",
   description:
-    "How Zeltrio Digital Services plans, designs, engineers, and launches websites, search optimization, digital marketing, creator launches, and business automation.",
+    "How Zeltrio Digital Services plans, designs, engineers, and launches production Next.js websites, technical SEO, and business automation workflows.",
   path: "/process",
   keywords: [
     "agency workflow",
     "website delivery methodology",
-    "SEO implementation process",
-    "automation integration workflow",
+    "Next.js engineering process",
+    "automation workflow",
   ],
 });
 
@@ -32,91 +30,88 @@ export default function ProcessPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <section className="relative overflow-hidden border-b border-rule bg-canvas/45 py-16 backdrop-blur-[2px] sm:py-20">
-        <div className="pointer-events-none absolute inset-0">
-          <BackgroundPhoto
-            src={siteConfig.studioBackgroundPath}
-            alt="Zeltrio Digital Services team collaborating across strategy and engineering phases"
-            priority
-            className="opacity-14"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-r from-canvas/85 via-canvas/75 to-surface/75"
-          />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-4 text-left sm:px-6 lg:px-8">
-          <p className="animate-hero-enter text-xs font-bold tracking-widest uppercase text-gold">
-            Execution Framework
-          </p>
-          <h1 className="animate-hero-enter-delay-1 mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-            A Structured Four Phase Process Designed for Clarity and Speed
+      {/* Hero Header */}
+      <section className="border-b border-[#E2E8F0] bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <span className="badge-cobalt">Delivery Architecture</span>
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl">
+            A Predictable, Transparent <br />
+            <span className="text-[#2563EB]">Four-Phase Engineering Process</span>
           </h1>
-          <p className="animate-hero-enter-delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-slate">
-            We replace guesswork with transparent weekly milestones. Every
-            client and creator knows precisely what is being engineered,
-            reviewed, and prepared for launch at each stage.
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#64748B]">
+            We eliminate ambiguity with clear weekly milestone sign-offs. Every client
+            knows precisely what is being architected, engineered, and verified at every step.
           </p>
         </div>
       </section>
 
-      <section className="relative bg-surface/55 py-16 backdrop-blur-[2px] sm:py-20">
+      {/* 4-Step Methodology */}
+      <MethodologySection />
+
+      {/* Phase Detailed List */}
+      <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
-          {processPhases.map((phase, idx) => (
-            <RevealOnScroll key={phase.step} delayMs={idx * 80}>
-              <SpotlightCard
-                accent={idx % 2 === 0 ? "cobalt" : "gold"}
-                enableTilt={false}
-                className="surface-glass rounded-2xl border border-rule-strong p-7 text-left transition-colors duration-300 hover:border-gold/50 sm:p-10"
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl font-bold text-[#102A43]">
+              Detailed Phase Milestones &amp; Responsibilities
+            </h2>
+            <p className="mt-2 text-sm text-[#64748B]">
+              Structured deliverables ensuring on-time launch with zero scope drift.
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            {processPhases.map((phase) => (
+              <div
+                key={phase.step}
+                className="enterprise-card p-7 sm:p-10"
               >
                 <article className="grid gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-5">
-                    <span className="text-xs font-bold tracking-widest uppercase text-zeltrio-bright">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                       Phase {phase.step}
                     </span>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-gold">
-                      {phase.duration}
+                    <p className="mt-1 text-xs font-semibold text-[#64748B]">
+                      Duration: <strong className="text-[#102A43]">{phase.duration}</strong>
                     </p>
-                    <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                    <h3 className="mt-3 font-display text-2xl font-bold text-[#102A43]">
                       {phase.title}
-                    </h2>
-                    <p className="mt-4 text-base leading-relaxed text-slate">
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                       {phase.summary}
                     </p>
                   </div>
 
-                  <div className="lg:col-span-7 lg:border-l lg:border-rule lg:pl-10">
-                    <p className="text-xs font-bold tracking-widest uppercase text-muted">
-                      Key Activities
+                  <div className="lg:col-span-7 lg:border-l lg:border-[#E2E8F0] lg:pl-10">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#102A43]">
+                      Key Activities &amp; Output Checks:
                     </p>
-                    <ul className="mt-4 divide-y divide-rule border-t border-rule">
+                    <ul className="mt-3 divide-y divide-[#E2E8F0] border-t border-[#E2E8F0]">
                       {phase.activities.map((activity) => (
                         <li
                           key={activity}
-                          className="py-3.5 text-sm font-medium leading-relaxed text-ink"
+                          className="flex items-start gap-2.5 py-3 text-sm text-[#334155]"
                         >
-                          {activity}
+                          <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#059669]" />
+                          <span>{activity}</span>
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-6 rounded-xl border border-gold/25 bg-surface-elevated/85 px-5 py-4">
-                      <p className="text-xs font-bold tracking-wider uppercase text-gold">
-                        Phase Deliverable
-                      </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ink">
-                        {phase.outcome}
-                      </p>
-                    </div>
                   </div>
                 </article>
-              </SpotlightCard>
-            </RevealOnScroll>
-          ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <CallToActionSection />
+      {/* Standards & Scopes */}
+      <StandardsSection />
+
+      <CallToActionSection
+        title="Ready to Start with a Fixed-Scope Milestone Blueprint?"
+        description="Share your current website or new initiative. We'll deliver a structured four-phase delivery plan within 48 hours."
+      />
     </>
   );
 }

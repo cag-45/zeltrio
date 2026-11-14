@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="100%" height="100%" fill="none">
+  <defs>
+    <filter id="mktShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#102a43" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="520" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <g transform="translate(30, 24)" filter="url(#mktShadow)">
+    <rect width="740" height="470" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- Header bar -->
+    <rect width="740" height="52" rx="12" fill="#102a43"/>
+    <circle cx="24" cy="26" r="6" fill="#2563eb"/>
+    <text x="38" y="30" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#ffffff">Performance Marketing &amp; Conversion Attribution</text>
+    <rect x="560" y="14" width="156" height="24" rx="12" fill="#1e3a5f"/>
+    <circle cx="572" cy="26" r="4" fill="#10b981"/>
+    <text x="582" y="30" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#38bdf8">GA4 + Meta CAPI Live</text>
+
+    <!-- 4 KPI Cards -->
+    <g transform="translate(24, 72)">
+      <rect width="164" height="74" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+      <text x="14" y="24" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#1e40af">Return on Ad Spend</text>
+      <text x="14" y="56" font-family="'IBM Plex Sans', sans-serif" font-size="24" font-weight="700" fill="#1e3a8a">4.2x</text>
+      <text x="100" y="54" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#059669">+140%</text>
+
+      <rect x="176" y="0" width="164" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="190" y="24" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#475569">Cost Per Acquisition</text>
+      <text x="190" y="56" font-family="'IBM Plex Sans', sans-serif" font-size="24" font-weight="700" fill="#102a43">₹420</text>
+      <text x="264" y="54" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#059669">-38% CPA</text>
+
+      <rect x="352" y="0" width="164" height="74" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="366" y="24" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#475569">Verified Inquiries</text>
+      <text x="366" y="56" font-family="'IBM Plex Sans', sans-serif" font-size="24" font-weight="700" fill="#102a43">648</text>
+      <text x="440" y="54" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#059669">High Intent</text>
+
+      <rect x="528" y="0" width="164" height="74" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+      <text x="542" y="24" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#065f46">Conversion Rate</text>
+      <text x="542" y="56" font-family="'IBM Plex Sans', sans-serif" font-size="24" font-weight="700" fill="#047857">5.12%</text>
+      <text x="626" y="54" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#059669">Top 5%</text>
+    </g>
+
+    <!-- Funnel Visualization Bar -->
+    <g transform="translate(24, 166)">
+      <rect width="692" height="136" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="20" y="26" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#102a43">Multi-Channel Inbound Acquisition Funnel</text>
+
+      <!-- Stage 1 -->
+      <g transform="translate(20, 44)">
+        <rect width="150" height="68" rx="6" fill="#102a43"/>
+        <text x="12" y="22" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#93c5fd">1. Targeted Ads</text>
+        <text x="12" y="44" font-family="'IBM Plex Sans', sans-serif" font-size="16" font-weight="700" fill="#ffffff">84,200</text>
+        <text x="12" y="58" font-family="'Inter', sans-serif" font-size="9" fill="#cbd5e1">Google &amp; Meta Clicks</text>
+      </g>
+
+      <!-- Stage 2 -->
+      <g transform="translate(186, 44)">
+        <rect width="150" height="68" rx="6" fill="#1e3a5f"/>
+        <text x="12" y="22" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#93c5fd">2. Dedicated Landing</text>
+        <text x="12" y="44" font-family="'IBM Plex Sans', sans-serif" font-size="16" font-weight="700" fill="#ffffff">62,800</text>
+        <text x="12" y="58" font-family="'Inter', sans-serif" font-size="9" fill="#cbd5e1">0.9s Next.js Load</text>
+      </g>
+
+      <!-- Stage 3 -->
+      <g transform="translate(352, 44)">
+        <rect width="150" height="68" rx="6" fill="#2563eb"/>
+        <text x="12" y="22" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#ffffff">3. Form Intake</text>
+        <text x="12" y="44" font-family="'IBM Plex Sans', sans-serif" font-size="16" font-weight="700" fill="#ffffff">3,215</text>
+        <text x="12" y="58" font-family="'Inter', sans-serif" font-size="9" fill="#eff6ff">5.1% Conversion</text>
+      </g>
+
+      <!-- Stage 4 -->
+      <g transform="translate(518, 44)">
+        <rect width="154" height="68" rx="6" fill="#059669"/>
+        <text x="12" y="22" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#ffffff">4. Closed Bookings</text>
+        <text x="12" y="44" font-family="'IBM Plex Sans', sans-serif" font-size="16" font-weight="700" fill="#ffffff">648</text>
+        <text x="12" y="58" font-family="'Inter', sans-serif" font-size="9" fill="#ecfdf5">₹27.4L Pipeline</text>
+      </g>
+    </g>
+
+    <!-- Campaign Performance Table -->
+    <g transform="translate(24, 320)">
+      <rect width="692" height="130" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+      <rect width="692" height="28" rx="8" fill="#f1f5f9"/>
+      <text x="20" y="19" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569">Active Campaign Line</text>
+      <text x="280" y="19" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569">Channel</text>
+      <text x="400" y="19" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569">Ad Spend</text>
+      <text x="500" y="19" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569">Leads</text>
+      <text x="610" y="19" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569">ROAS</text>
+
+      <text x="20" y="48" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#102a43">High-Intent Healthcare Search</text>
+      <text x="280" y="48" font-family="'Inter', sans-serif" font-size="11" fill="#475569">Google Search</text>
+      <text x="400" y="48" font-family="'Inter', sans-serif" font-size="11" fill="#475569">₹45,000</text>
+      <text x="500" y="48" font-family="'Inter', sans-serif" font-size="11" fill="#102a43">182</text>
+      <rect x="610" y="34" width="54" height="20" rx="4" fill="#ecfdf5"/>
+      <text x="620" y="48" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">4.8x</text>
+
+      <line x1="10" y1="62" x2="682" y2="62" stroke="#f1f5f9" stroke-width="1"/>
+      <text x="20" y="80" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#102a43">B2B Machinery Retargeting</text>
+      <text x="280" y="80" font-family="'Inter', sans-serif" font-size="11" fill="#475569">LinkedIn &amp; Meta</text>
+      <text x="400" y="80" font-family="'Inter', sans-serif" font-size="11" fill="#475569">₹32,000</text>
+      <text x="500" y="80" font-family="'Inter', sans-serif" font-size="11" fill="#102a43">94</text>
+      <rect x="610" y="66" width="54" height="20" rx="4" fill="#ecfdf5"/>
+      <text x="620" y="80" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">3.9x</text>
+
+      <line x1="10" y1="94" x2="682" y2="94" stroke="#f1f5f9" stroke-width="1"/>
+      <text x="20" y="112" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#102a43">Local Dental Booking Engine</text>
+      <text x="280" y="112" font-family="'Inter', sans-serif" font-size="11" fill="#475569">Google Maps &amp; Search</text>
+      <text x="400" y="112" font-family="'Inter', sans-serif" font-size="11" fill="#475569">₹28,000</text>
+      <text x="500" y="112" font-family="'Inter', sans-serif" font-size="11" fill="#102a43">164</text>
+      <rect x="610" y="98" width="54" height="20" rx="4" fill="#ecfdf5"/>
+      <text x="620" y="112" font-family="'IBM Plex Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">5.2x</text>
+    </g>
+  </g>
+</svg>

@@ -15,15 +15,13 @@ export function ServiceFaqAccordion({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="surface-glass rounded-2xl border border-rule-strong p-7 text-left sm:p-10">
-      <p className="text-xs font-bold tracking-widest uppercase text-gold">
-        Common Questions
-      </p>
-      <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+    <section className="enterprise-card p-7 text-left sm:p-10">
+      <span className="badge-navy">Common Questions</span>
+      <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#102A43] sm:text-3xl">
         Frequently Asked Questions About {serviceTitle}
       </h2>
 
-      <div className="mt-8 divide-y divide-rule border-t border-rule">
+      <div className="mt-8 divide-y divide-[#E2E8F0] border-t border-[#E2E8F0]">
         {faqs.map((faq, index) => {
           const isOpen = openIndex === index;
           return (
@@ -32,24 +30,24 @@ export function ServiceFaqAccordion({
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 aria-expanded={isOpen}
-                className="flex w-full items-start justify-between gap-6 text-left transition-colors hover:text-gold-bright"
+                className="flex w-full items-start justify-between gap-6 text-left"
               >
-                <span className="font-display text-base font-bold text-ink sm:text-lg">
+                <span className="font-display text-base font-bold text-[#102A43] sm:text-lg">
                   {faq.question}
                 </span>
                 <span
-                  className={`shrink-0 rounded-lg border px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                  className={`shrink-0 rounded-md border px-3 py-1 text-xs font-semibold uppercase tracking-wider transition-all ${
                     isOpen
-                      ? "border-gold/60 bg-gold text-canvas"
-                      : "border-rule-strong bg-surface-elevated text-slate hover:border-zeltrio hover:text-zeltrio-bright"
+                      ? "border-[#2563EB] bg-[#2563EB] text-white"
+                      : "border-[#CBD5E1] bg-[#F8FAFC] text-[#64748B] hover:border-[#94A3B8]"
                   }`}
                 >
-                  {isOpen ? "Hide" : "Read"}
+                  {isOpen ? "Close" : "Open"}
                 </span>
               </button>
 
               {isOpen ? (
-                <p className="animate-hero-enter mt-4 max-w-3xl text-sm leading-relaxed text-slate sm:text-base">
+                <p className="mt-3.5 max-w-3xl text-sm leading-relaxed text-[#475569] sm:text-base">
                   {faq.answer}
                 </p>
               ) : null}

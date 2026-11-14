@@ -1,9 +1,5 @@
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
-import { SocialLogoButtons } from "@/components/brand/SocialLogoButtons";
-import { RevealOnScroll } from "@/components/ui/InteractiveMotion";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { MagneticLink } from "@/components/ui/MagneticLink";
 
 interface CallToActionSectionProps {
   title?: string;
@@ -11,79 +7,89 @@ interface CallToActionSectionProps {
 }
 
 export function CallToActionSection({
-  title = "Want Honest Feedback on Your Current Website Before Spending a Rupee?",
-  description = "Send us your website URL or new launch idea. Within one business day, we send back a plain-English audit covering speed issues, mobile conversion bottlenecks, and practical fixes.",
+  title = "Have a Project in Mind? Let's Architect the Right Solution.",
+  description = "Speak directly with a senior web engineer. We'll review your current site architecture, assess your search landscape, and provide a transparent, fixed-scope blueprint within 48 hours.",
 }: CallToActionSectionProps) {
   return (
-    <section className="relative overflow-hidden border-t border-rule bg-canvas/45 py-16 backdrop-blur-[2px] sm:py-20">
+    <section className="relative overflow-hidden border-t border-[#E2E8F0] bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll direction="scale">
-          <SpotlightCard
-            accent="gold"
-            enableTilt={false}
-            className="surface-glass relative overflow-hidden rounded-3xl border border-rule-strong p-8 text-left shadow-[0_28px_64px_-24px_rgba(0,0,0,0.9)] sm:p-12"
-          >
-            <div className="pointer-events-none absolute inset-0">
-              <BackgroundPhoto
-                src={siteConfig.heroBackgroundPath}
-                alt="Zeltrio studio collaborators discussing client project timelines"
-                className="opacity-14"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-r from-surface/95 via-surface/90 to-navy/85"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-gold/14 blur-[90px]"
-              />
-            </div>
+        <div className="relative overflow-hidden rounded-3xl border border-[#1E3A5F] bg-[#102A43] p-8 text-white shadow-xl sm:p-12 lg:p-16">
+          {/* Subtle background tech accents */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#1E3A5F_1px,transparent_1px),linear-gradient(to_bottom,#1E3A5F_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-30"
+          />
 
-            <div className="relative lg:flex lg:items-center lg:justify-between lg:gap-12">
-              <div className="max-w-2xl">
-                <p className="text-xs font-bold tracking-widest uppercase text-gold">
-                  Free Website Audit · Zero Obligation
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  {title}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate">
-                  {description}
-                </p>
-              </div>
+          <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#1E3A5F] px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-[#60A5FA]">
+                <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+                Technical Consultation · Zero Obligation
+              </span>
 
-              <div className="mt-8 flex shrink-0 flex-wrap items-center gap-3.5 lg:mt-0">
-                <MagneticLink
-                  href="/contact?topic=website-audit"
-                  className="btn-gold px-7 py-3.5 text-sm"
-                >
-                  <span>Request Free Website Audit</span>
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </MagneticLink>
-                <MagneticLink
-                  href="/services"
-                  className="btn-secondary px-6 py-3.5 text-sm"
-                >
-                  Explore Services
-                </MagneticLink>
-                <SocialLogoButtons size="md" />
+              <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                {title}
+              </h2>
+
+              <p className="mt-4 text-base leading-relaxed text-[#CBD5E1]">
+                {description}
+              </p>
+
+              {/* Guarantees */}
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#E2E8F0]">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-[#0A192F]">
+                    ✓
+                  </span>
+                  <span>4-Hour Review Turnaround</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#E2E8F0]">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-[#0A192F]">
+                    ✓
+                  </span>
+                  <span>Direct Senior Engineer</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#E2E8F0]">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-[#0A192F]">
+                    ✓
+                  </span>
+                  <span>100% Code &amp; Asset Ownership</span>
+                </div>
               </div>
             </div>
-          </SpotlightCard>
-        </RevealOnScroll>
+
+            {/* CTAs */}
+            <div className="flex flex-col gap-4 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
+              <Link
+                href="/contact?topic=consultation"
+                className="btn-primary w-full sm:w-auto lg:w-full py-3.5 px-8 text-base font-bold shadow-md text-center"
+              >
+                <span>Schedule Consultation Call</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </Link>
+
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 rounded-lg border border-[#334155] bg-[#0A192F]/60 px-6 py-3 text-sm font-semibold text-white hover:bg-[#0A192F] hover:border-[#64748B] transition-colors"
+              >
+                <span>Email: {siteConfig.contactEmail}</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

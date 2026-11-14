@@ -1,26 +1,23 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
 import { servicesData } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/schema";
-import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ServiceCard } from "@/components/services/ServiceCard";
-import { ServicesInteractiveShowcase } from "@/components/home/ServicesInteractiveShowcase";
+import { ServicesGridSection } from "@/components/home/ServicesGridSection";
 import { CallToActionSection } from "@/components/home/CallToActionSection";
-import { RevealOnScroll } from "@/components/ui/InteractiveMotion";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Digital Agency Services",
+  title: "Core Enterprise Services & Technical Deliverables",
   description:
-    "Explore Website Development, SEO Services, Digital Marketing including Influencer and Creator Launch Journeys, and Business Automation delivered by Zeltrio Digital Services.",
+    "Explore Web Application Development, Technical & Local SEO, Performance Marketing, and Business Process Automation delivered with 100% code ownership by Zeltrio Digital Services.",
   path: "/services",
   keywords: [
     "website development",
     "SEO optimization",
-    "influencer and creator launch",
-    "Instagram management",
+    "performance marketing",
     "business automation",
+    "Next.js web development",
   ],
 });
 
@@ -34,56 +31,48 @@ export default function ServicesPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <section className="relative overflow-hidden border-b border-rule bg-canvas/45 py-16 backdrop-blur-[2px] sm:py-20">
-        <div className="pointer-events-none absolute inset-0">
-          <BackgroundPhoto
-            src={siteConfig.studioBackgroundPath}
-            alt="Zeltrio Digital Services team reviewing design and SEO execution plans"
-            priority
-            className="opacity-14"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-r from-canvas/85 via-canvas/75 to-surface/75"
-          />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-4 text-left sm:px-6 lg:px-8">
-          <p className="animate-hero-enter text-xs font-bold tracking-widest uppercase text-gold">
-            Website-First Service Scope
-          </p>
-          <h1 className="animate-hero-enter-delay-1 mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-            Website Development at the Center — With Search, Content, and
-            Automation Wired In
+      {/* Hero Header */}
+      <section className="relative border-b border-[#E2E8F0] bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <span className="badge-cobalt">Enterprise Capabilities</span>
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl">
+            Clear Service Architecture. <br />
+            <span className="text-[#2563EB]">Zero Ambiguous Billing.</span>
           </h1>
-          <p className="animate-hero-enter-delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-slate">
-            Designed for local service businesses and founder-led or creator
-            brands. Start with a fast, conversion-focused website—or add our
-            supporting SEO, social launch, and automation systems so everything
-            works under one roof.
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#64748B]">
+            We deliver production-grade engineering across four core practices.
+            Every service engagement includes defined technical specifications,
+            milestone deadlines, and full repository ownership.
           </p>
         </div>
       </section>
 
-      <section className="relative bg-surface/55 py-16 backdrop-blur-[2px] sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
-          <RevealOnScroll>
-            <ServicesInteractiveShowcase services={servicesData} />
-          </RevealOnScroll>
+      {/* Interactive Service Explorer */}
+      <ServicesGridSection />
 
-          <div className="grid gap-8 md:grid-cols-2">
+      {/* Individual Service Cards */}
+      <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl font-bold text-[#102A43]">
+              Practice Breakdown &amp; Deliverables
+            </h2>
+            <p className="mt-2 text-sm text-[#64748B]">
+              Detailed specifications and deliverables for each practice area.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
             {servicesData.map((service, idx) => (
-              <RevealOnScroll key={service.slug} delayMs={idx * 80}>
-                <ServiceCard service={service} priorityImage={idx < 2} />
-              </RevealOnScroll>
+              <ServiceCard key={service.slug} service={service} priorityImage={idx < 2} />
             ))}
           </div>
         </div>
       </section>
 
       <CallToActionSection
-        title="Unsure Which Combination of Services Fits Your Current Stage?"
-        description="Tell us what your company or creator brand wants to achieve over the next ninety days and we will recommend a clear phased roadmap."
+        title="Unsure Which Service Fits Your Current Growth Bottleneck?"
+        description="Schedule a 15-minute technical discovery call. We'll audit your current stack and recommend an exact, phased roadmap."
       />
     </>
   );

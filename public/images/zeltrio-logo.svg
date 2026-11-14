@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Crisp White Circular Background -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#021a3f" flood-opacity="0.18"/>
+    </filter>
+
+    <!-- Deep Navy Gradient -->
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#082552"/>
+      <stop offset="100%" stop-color="#021430"/>
+    </linearGradient>
+
+    <!-- Cobalt Azure Gradient -->
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a6ff"/>
+      <stop offset="50%" stop-color="#0077e6"/>
+      <stop offset="100%" stop-color="#0055b3"/>
+    </linearGradient>
+
+    <!-- Orbit Swoosh Gradient -->
+    <linearGradient id="orbitGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0055b3"/>
+      <stop offset="35%" stop-color="#0088ff"/>
+      <stop offset="70%" stop-color="#00b4d8"/>
+      <stop offset="100%" stop-color="#0066cc"/>
+    </linearGradient>
+
+    <!-- Z Diagonal Facet Gradient -->
+    <linearGradient id="zFacetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0072e5"/>
+      <stop offset="60%" stop-color="#005bb5"/>
+      <stop offset="100%" stop-color="#03204e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circular White Emblem Badge -->
+  <circle cx="256" cy="256" r="248" fill="#ffffff" filter="url(#softShadow)"/>
+
+  <!-- Outer Stylized Rings -->
+  <!-- Blue Ring Arcs -->
+  <path d="M 68 180 A 216 216 0 0 1 456 160" fill="none" stroke="url(#azureGrad)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 444 320 A 216 216 0 0 1 76 350" fill="none" stroke="url(#azureGrad)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Navy Framing Outer Ring Arcs -->
+  <path d="M 35 240 A 224 224 0 0 1 360 42" fill="none" stroke="#041b3d" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 477 270 A 224 224 0 0 1 152 470" fill="none" stroke="#041b3d" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Tech Pixels (Top Right of Z) -->
+  <rect x="328" y="96" width="18" height="18" rx="2" fill="#0084ff"/>
+  <rect x="360" y="82" width="18" height="18" rx="2" fill="#0062cc"/>
+  <rect x="378" y="99" width="18" height="18" rx="2" fill="#03224c"/>
+  <rect x="351" y="114" width="18" height="18" rx="2" fill="#004799"/>
+
+  <!-- Stylized Monogram Z -->
+  <!-- Top Bar -->
+  <path d="M 162 135 L 325 135 L 325 162 L 236 162 L 324 252 L 324 271 L 154 271 L 154 244 L 250 244 L 162 155 Z" fill="url(#navyGrad)"/>
+  
+  <!-- Diagonal Facet Accent on Z -->
+  <path d="M 236 162 L 325 162 L 324 252 L 285 212 L 236 162 Z" fill="url(#zFacetGrad)" opacity="0.9"/>
+  <path d="M 162 135 L 325 135 L 290 148 L 190 148 Z" fill="#0077e6" opacity="0.4"/>
+
+  <!-- Dynamic Orbit Ring Swoosh wrapping around Z -->
+  <ellipse cx="256" cy="225" rx="155" ry="46" fill="none" stroke="url(#orbitGrad)" stroke-width="9" stroke-linecap="round" transform="rotate(-21 256 225)"/>
+
+  <!-- Brand Typography -->
+  <!-- "Zeltrio" -->
+  <g id="brand-name">
+    <text x="256" y="356" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="68" 
+          font-weight="900" 
+          fill="#031a3b" 
+          text-anchor="middle" 
+          letter-spacing="-1.5">
+      Zeltr<tspan fill="#031a3b">i</tspan>o
+    </text>
+    <!-- Cyan dot on the 'i' of Zeltrio -->
+    <circle cx="347" cy="301" r="9" fill="#0084ff"/>
+  </g>
+
+  <!-- "Digital Services" -->
+  <text x="256" y="394" 
+        font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+        font-size="28" 
+        font-weight="600" 
+        fill="#082552" 
+        text-anchor="middle" 
+        letter-spacing="0.5">
+    Digital Services
+  </text>
+
+  <!-- Tagline: "Create • Innovate • Grow" flanked by rules -->
+  <g id="tagline" opacity="0.95">
+    <!-- Left rule -->
+    <line x1="98" y1="418" x2="136" y2="418" stroke="#0077e6" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <!-- Tagline text -->
+    <text x="256" y="423" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="16.5" 
+          font-weight="700" 
+          fill="#041d44" 
+          text-anchor="middle" 
+          letter-spacing="1">
+      Create <tspan fill="#0084ff" font-size="18">•</tspan> Innovate <tspan fill="#0084ff" font-size="18">•</tspan> Grow
+    </text>
+    
+    <!-- Right rule -->
+    <line x1="376" y1="418" x2="414" y2="418" stroke="#0077e6" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

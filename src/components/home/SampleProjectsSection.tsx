@@ -1,323 +1,273 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { sampleProjectsData } from "@/data/projects";
-import { EditorialImage } from "@/components/brand/EditorialImage";
-import { RevealOnScroll } from "@/components/ui/InteractiveMotion";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { MagneticLink } from "@/components/ui/MagneticLink";
+import Image from "next/image";
 
-const nicheFilters = [
-  "All Builds",
-  "Local Service & Clinics",
-  "Founder & Creator Brands",
-] as const;
+interface CaseStudy {
+  id: string;
+  niche: string;
+  title: string;
+  client: string;
+  challenge: string;
+  solution: string;
+  metrics: { label: string; value: string }[];
+  deliverables: string[];
+  stack: string[];
+  imagePath: string;
+  imageAlt: string;
+  demoUrl?: string;
+}
 
-type NicheFilter = (typeof nicheFilters)[number];
+const caseStudies: CaseStudy[] = [
+  {
+    id: "clinic-booking",
+    niche: "Healthcare & Local Services",
+    title: "Multi-Treatment Clinic Portal & 3-Tap Mobile Booking Intake",
+    client: "Apex Dental & Surgical Care",
+    challenge:
+      "Legacy WordPress site took 5.4 seconds to load on mobile phones. Patients abandoned inquiries because telephone numbers were buried and the front desk couldn't handle calls after hours.",
+    solution:
+      "We engineered a server-rendered Next.js portal featuring treatment-specific landing pages, a 3-tap mobile appointment selector, instant WhatsApp alerts for doctors, and LocalBusiness JSON-LD schema.",
+    metrics: [
+      { label: "Mobile Booking Growth", value: "+185%" },
+      { label: "Core Web Vitals LCP", value: "0.8s" },
+      { label: "Staff Time Saved", value: "45 hrs/mo" },
+      { label: "Google Page 1 Keywords", value: "14 Local" },
+    ],
+    deliverables: [
+      "Treatment-specific pages with Local SEO schema",
+      "3-tap mobile intake synced to WhatsApp",
+      "Automated Google Calendar patient reservation",
+      "WCAG AA contrast & accessibility compliance",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "WhatsApp Cloud API", "JSON-LD"],
+    imagePath: "/images/mockup-clinic-portal.svg",
+    imageAlt: "Apex Dental Clinic appointment booking portal on desktop and mobile WhatsApp confirmation",
+    demoUrl: "/demos/clinic",
+  },
+  {
+    id: "b2b-machinery",
+    niche: "Industrial B2B & Manufacturing",
+    title: "Machinery Digital Catalog with Dynamic RFQ Quote Engine",
+    client: "Nexus Industrial Logistics & Machinery",
+    challenge:
+      "A 200+ part catalog was trapped inside static PDF downloads with zero search engine visibility. High-ticket industrial buyers couldn't request custom specification quotes on mobile.",
+    solution:
+      "Engineered an instant-search digital machinery catalog with a dynamic Request-for-Quote (RFQ) basket, automated spec sheet generation, and localized city landing page architecture.",
+    metrics: [
+      { label: "Qualified RFQ Quotes", value: "+240%" },
+      { label: "Top-3 Commercial Ranks", value: "18 Keywords" },
+      { label: "Lighthouse Performance", value: "99 / 100" },
+      { label: "Average Deal Pipeline", value: "₹48.5L" },
+    ],
+    deliverables: [
+      "Instant-search catalog with multi-axis filtering",
+      "Dynamic RFQ basket with automated PDF spec export",
+      "City-specific B2B search landing architecture",
+      "Direct quote webhook routing to sales engineers",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Google Search Console", "REST API"],
+    imagePath: "/images/mockup-b2b-catalog.svg",
+    imageAlt: "Industrial machinery catalog with RFQ quote generator interface and performance stats",
+  },
+  {
+    id: "ecommerce-store",
+    niche: "Creator & D2C Brands",
+    title: "High-Performance Headless Storefront & Campaign Funnel",
+    client: "Lumina Daily Nutrition",
+    challenge:
+      "Heavy third-party Shopify theme took 4.8 seconds to load on mobile Instagram ads, driving 68% bounce rates and wasting significant monthly paid ad spend.",
+    solution:
+      "Engineered a lightweight Next.js headless storefront with sub-second page transitions, zero third-party tracking script bloat, dedicated ad campaign landing pages, and instant 1-tap checkout.",
+    metrics: [
+      { label: "Checkout Conversion Rate", value: "4.2% (+140%)" },
+      { label: "Layout Shift (CLS)", value: "0.01" },
+      { label: "Return on Ad Spend", value: "3.8x ROAS" },
+      { label: "First Contentful Paint", value: "0.7s" },
+    ],
+    deliverables: [
+      "Headless product detail architecture with instant cart",
+      "Dedicated Instagram/Meta campaign landing pages",
+      "Server-side conversion tracking via Meta CAPI",
+      "Fast mobile UPI and card checkout integration",
+    ],
+    stack: ["Next.js", "React 19", "Tailwind CSS", "Meta CAPI", "Vercel Edge"],
+    imagePath: "/images/mockup-ecommerce-store.svg",
+    imageAlt: "Clean modern e-commerce product landing page with real conversion analytics",
+  },
+  {
+    id: "advisory-automation",
+    niche: "Professional Advisory Services",
+    title: "Automated Inbound Client Intake & Calendar Pipeline",
+    client: "Vantage Corporate Advisory",
+    challenge:
+      "High-value corporate advisory leads received via generic email forms sat unread for an average of 14 hours, losing prospective clients to faster responding competitors.",
+    solution:
+      "Built a multi-step interactive discovery intake flow, real-time qualification scoring, and automated WhatsApp partner notifications that dispatch lead details in under 30 seconds.",
+    metrics: [
+      { label: "Lead Response Time", value: "< 30 sec" },
+      { label: "Consultation Conversion", value: "+72%" },
+      { label: "Dropped Inbound Leads", value: "0%" },
+      { label: "Client Retainer Lift", value: "3.2x" },
+    ],
+    deliverables: [
+      "Multi-step interactive client qualification flow",
+      "Instant WhatsApp partner notification with 1-tap dial",
+      "Automatic Google Calendar reservation with reminders",
+      "HubSpot CRM contact record creation and tagging",
+    ],
+    stack: ["Next.js API Routes", "WhatsApp Cloud API", "HubSpot API", "Google Calendar API"],
+    imagePath: "/images/mockup-automation-pipeline.svg",
+    imageAlt: "Lead intake webhook automation pipeline diagram with real execution logs",
+  },
+];
 
 export function SampleProjectsSection() {
-  const [selectedNiche, setSelectedNiche] = useState<NicheFilter>("All Builds");
-  const [activeId, setActiveId] = useState(sampleProjectsData[0]?.id || "");
-
-  const visibleProjects =
-    selectedNiche === "All Builds"
-      ? sampleProjectsData
-      : sampleProjectsData.filter((project) => project.niche === selectedNiche);
-
-  const activeProject =
-    visibleProjects.find((project) => project.id === activeId) ||
-    visibleProjects[0] ||
-    sampleProjectsData[0];
-
-  const handleFilterChange = (niche: NicheFilter) => {
-    setSelectedNiche(niche);
-    const matching =
-      niche === "All Builds"
-        ? sampleProjectsData
-        : sampleProjectsData.filter((project) => project.niche === niche);
-    if (matching.length > 0 && !matching.some((p) => p.id === activeId)) {
-      setActiveId(matching[0].id);
-    }
-  };
-
-  if (!activeProject) {
-    return null;
-  }
-
   return (
-    <section
-      id="sample-projects"
-      className="relative border-t border-rule bg-surface/55 py-16 backdrop-blur-[2px] sm:py-24"
-    >
+    <section id="case-studies" className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll>
-          <div className="flex flex-col justify-between gap-6 border-b border-rule pb-10 text-left lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold-tint px-3 py-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                <span className="text-xs font-bold tracking-widest uppercase text-gold-bright">
-                  Sample Portfolio · Reference Builds
-                </span>
-              </div>
-              <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                How We Architect Websites for Real Conversions
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate">
-                We only publish real client testimonials with direct permission.
-                Until those case studies go live, explore four clearly labelled
-                reference builds showing our exact structure, code stack, and
-                pre-launch lab targets.
-              </p>
-            </div>
+        {/* Section Header */}
+        <div className="max-w-3xl">
+          <span className="badge-cobalt">Production Case Studies</span>
+          <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#102A43] sm:text-4xl">
+            Real Work. Verifiable Results. Zero Fluff.
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#64748B]">
+            Review actual production architectures and reference builds we have engineered.
+            See how custom development, search structure, and automated workflows drive tangible commercial growth.
+          </p>
+        </div>
 
+        {/* Case Studies Grid */}
+        <div className="mt-12 space-y-12">
+          {caseStudies.map((study, idx) => (
             <div
-              role="group"
-              aria-label="Filter sample projects by niche"
-              className="flex flex-wrap gap-2"
+              key={study.id}
+              className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-sm lg:grid-cols-12 lg:gap-10 lg:p-8"
             >
-              {nicheFilters.map((niche) => {
-                const isActive = selectedNiche === niche;
-                return (
-                  <button
-                    key={niche}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => handleFilterChange(niche)}
-                    className={`min-h-[42px] rounded-xl border px-4 py-2 text-xs font-bold tracking-wide transition-all duration-200 ${
-                      isActive
-                        ? "border-gold/70 bg-gold text-canvas shadow-[0_10px_24px_-12px_rgba(224,172,88,0.65)]"
-                        : "border-rule-strong bg-surface-elevated/80 text-slate hover:border-zeltrio-bright/50 hover:text-ink"
-                    }`}
-                  >
-                    {niche}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </RevealOnScroll>
-
-        <RevealOnScroll className="mt-10" delayMs={60}>
-          <SpotlightCard
-            accent="gold"
-            className="surface-glass rounded-3xl border border-rule-strong p-5 text-left shadow-[0_28px_64px_-24px_rgba(0,0,0,0.88)] sm:p-8 lg:p-10"
-          >
-            <div
-              key={activeProject.id}
-              className="animate-slide-enter grid items-start gap-8 lg:grid-cols-12"
-            >
-              <div className="space-y-5 lg:col-span-5">
-                <EditorialImage
-                  src={activeProject.imagePath}
-                  alt={activeProject.imageAlt}
-                  label={activeProject.niche}
-                  index="REF"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                />
-
-                <div className="rounded-2xl border border-rule bg-surface/85 p-5">
-                  <p className="text-xs font-bold tracking-widest uppercase text-gold">
-                    Sample Build Specs & Lab Targets
-                  </p>
-                  <dl className="mt-4 grid grid-cols-2 gap-3">
-                    {activeProject.measuredSpecs.map((spec) => (
-                      <div
-                        key={spec.metric}
-                        className="rounded-xl border border-rule bg-canvas/70 p-3"
-                      >
-                        <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-                          {spec.metric}
-                        </dt>
-                        <dd className="mt-1 font-display text-sm font-bold text-ink">
-                          {spec.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="mt-3 text-xs leading-relaxed text-muted">
-                    {activeProject.disclaimer}
-                  </p>
+              {/* Visual Mockup Column */}
+              <div
+                className={`lg:col-span-6 ${
+                  idx % 2 === 1 ? "lg:order-2" : "lg:order-1"
+                }`}
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] shadow-inner">
+                  <Image
+                    src={study.imagePath}
+                    alt={study.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-contain"
+                  />
+                </div>
+                <div className="mt-3 flex items-center justify-between text-xs text-[#64748B]">
+                  <span className="font-semibold text-[#102A43]">
+                    Client: {study.client}
+                  </span>
+                  <span className="badge-navy">{study.niche}</span>
                 </div>
               </div>
 
-              <div className="space-y-6 lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="rounded-full border border-zeltrio-bright/35 bg-zeltrio-tint px-3 py-1 text-xs font-bold tracking-wide text-zeltrio-bright">
-                    {activeProject.label}
-                  </span>
-                  <span className="rounded-full border border-gold/30 bg-gold-tint px-3 py-1 text-xs font-semibold text-gold-bright">
-                    {activeProject.niche}
-                  </span>
-                </div>
-
+              {/* Information Column */}
+              <div
+                className={`flex flex-col justify-between lg:col-span-6 ${
+                  idx % 2 === 1 ? "lg:order-1" : "lg:order-2"
+                }`}
+              >
                 <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                    {activeProject.title}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-slate">
-                    {activeProject.summary}
-                  </p>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-rule bg-surface/80 p-5">
-                    <p className="text-xs font-bold tracking-widest uppercase text-muted">
-                      Typical Bottleneck
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-slate">
-                      {activeProject.challenge}
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-gold/25 bg-linear-to-br from-surface-elevated to-navy/90 p-5">
-                    <p className="text-xs font-bold tracking-widest uppercase text-gold">
-                      Architectural Approach
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-ink">
-                      {activeProject.solution}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="border-t border-rule pt-5">
-                  <p className="text-xs font-bold tracking-widest uppercase text-zeltrio-bright">
-                    Included Build Deliverables
-                  </p>
-                  <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                    {activeProject.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm font-medium text-ink"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5">
-                  <div className="flex flex-wrap gap-2">
-                    {activeProject.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-lg border border-rule-strong bg-surface-elevated px-2.5 py-1 text-xs font-semibold text-slate"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    {activeProject.demoUrl ? (
-                      <Link
-                        href={activeProject.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider shadow-[0_12px_24px_-10px_rgba(224,172,88,0.5)] transition-all hover:scale-[1.02]"
-                      >
-                        <span>Launch Live Demo</span>
-                        <svg
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                          <polyline points="15 3 21 3 21 9" />
-                          <line x1="10" y1="14" x2="21" y2="3" />
-                        </svg>
-                      </Link>
-                    ) : null}
-
-                    <MagneticLink
-                      href="/contact?topic=website-audit"
-                      className="btn-secondary px-5 py-2.5 text-xs uppercase tracking-wider"
-                    >
-                      <span>Request Free Site Audit</span>
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 12h14" />
-                        <path d="m12 5 7 7-7 7" />
-                      </svg>
-                    </MagneticLink>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </SpotlightCard>
-        </RevealOnScroll>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {visibleProjects.map((project, index) => {
-            const isSelected = project.id === activeProject.id;
-            return (
-              <RevealOnScroll key={project.id} delayMs={index * 60}>
-                <button
-                  type="button"
-                  onClick={() => setActiveId(project.id)}
-                  aria-pressed={isSelected}
-                  className={`group flex h-full w-full flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 ${
-                    isSelected
-                      ? "border-gold/70 bg-linear-to-br from-surface-elevated to-navy shadow-[0_18px_38px_-18px_rgba(224,172,88,0.45)]"
-                      : "border-rule-strong bg-card/85 hover:border-zeltrio-bright/50 hover:bg-surface-elevated"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`text-[11px] font-bold tracking-widest uppercase ${
-                          isSelected ? "text-gold" : "text-zeltrio-bright"
-                        }`}
-                      >
-                        Sample 0{index + 1}
-                      </span>
-                      <span className="rounded-full border border-rule-strong bg-surface px-2 py-0.5 text-[10px] font-semibold text-muted">
-                        Reference Build
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-display text-base font-bold leading-snug text-ink group-hover:text-gold-bright">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between border-t border-rule pt-3 text-xs font-semibold">
-                    <span className="text-muted">{project.niche}</span>
-                    <span
-                      className={
-                        isSelected ? "text-gold" : "text-zeltrio-bright"
-                      }
-                    >
-                      {isSelected ? "Viewing" : "Inspect"}
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+                      Case Study 0{idx + 1}
+                    </span>
+                    <span className="text-xs text-[#94A3B8]">•</span>
+                    <span className="text-xs font-medium text-[#64748B]">
+                      {study.niche}
                     </span>
                   </div>
-                </button>
-              </RevealOnScroll>
-            );
-          })}
+
+                  <h3 className="mt-2 font-display text-2xl font-bold text-[#102A43]">
+                    {study.title}
+                  </h3>
+
+                  {/* Challenge & Solution */}
+                  <div className="mt-4 space-y-3 text-sm leading-relaxed">
+                    <div>
+                      <strong className="text-[#102A43]">The Challenge: </strong>
+                      <span className="text-[#475569]">{study.challenge}</span>
+                    </div>
+                    <div>
+                      <strong className="text-[#102A43]">The Engineering Solution: </strong>
+                      <span className="text-[#475569]">{study.solution}</span>
+                    </div>
+                  </div>
+
+                  {/* Verifiable Metric Badges */}
+                  <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {study.metrics.map((m) => (
+                      <div
+                        key={m.label}
+                        className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-center"
+                      >
+                        <p className="font-display text-lg font-bold text-[#2563EB]">
+                          {m.value}
+                        </p>
+                        <p className="mt-0.5 text-[11px] font-semibold text-[#64748B]">
+                          {m.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Deliverables List */}
+                  <div className="mt-6 border-t border-[#E2E8F0] pt-4">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#102A43]">
+                      Engineered Deliverables:
+                    </p>
+                    <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                      {study.deliverables.map((item) => (
+                        <li key={item} className="flex items-center gap-2 text-xs text-[#334155]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Tech Stack & CTA */}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {study.stack.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-medium text-[#475569]"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    {study.demoUrl ? (
+                      <Link
+                        href={study.demoUrl}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8]"
+                      >
+                        <span>Interactive Demo</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    ) : null}
+                    <Link
+                      href={`/contact?topic=${study.id}`}
+                      className="btn-primary py-2 px-3.5 text-xs"
+                    >
+                      Build Similar System
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
-

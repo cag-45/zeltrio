@@ -41,9 +41,10 @@ export const config = {
      * Match all request paths except for:
      * - _next/static (static JS/CSS)
      * - _next/image (image optimization)
-     * - favicon.ico, images, and public static files
+     * - favicon.ico, favicon.svg, icon, apple-icon, manifest.webmanifest
+     * - images/ and public static assets (.svg, .png, .ico, etc.)
      */
-    "/((?!_next/static|_next/image|favicon.ico|images/).*)",
+    "/((?!_next/static|_next/image|favicon|icon|apple-icon|manifest|images/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };
 

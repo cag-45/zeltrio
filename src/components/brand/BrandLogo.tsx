@@ -7,74 +7,63 @@ import { siteConfig } from "@/config/site";
 interface BrandLogoProps {
   size?: "sm" | "md" | "lg" | "hero";
   priority?: boolean;
+  showText?: boolean;
 }
 
 const sizeClasses: Record<
   NonNullable<BrandLogoProps["size"]>,
-  { outer: string; px: number; text: string; showOrbit: boolean }
+  { outer: string; px: number; textSize: string; subTextSize: string }
 > = {
-  sm: { outer: "h-11 w-11", px: 44, text: "text-sm", showOrbit: false },
-  md: { outer: "h-14 w-14", px: 56, text: "text-base", showOrbit: false },
-  lg: { outer: "h-24 w-24", px: 96, text: "text-2xl", showOrbit: true },
+  sm: { outer: "h-10 w-10", px: 40, textSize: "text-base", subTextSize: "text-[10px]" },
+  md: { outer: "h-12 w-12", px: 48, textSize: "text-lg", subTextSize: "text-[11px]" },
+  lg: { outer: "h-16 w-16", px: 64, textSize: "text-xl", subTextSize: "text-xs" },
   hero: {
-    outer: "h-40 w-40 sm:h-48 sm:w-48",
-    px: 192,
-    text: "text-5xl",
-    showOrbit: true,
+    outer: "h-24 w-24 sm:h-28 sm:w-28",
+    px: 112,
+    textSize: "text-2xl sm:text-3xl",
+    subTextSize: "text-xs sm:text-sm",
   },
 };
 
-export function BrandLogo({ size = "sm", priority = false }: BrandLogoProps) {
+export function BrandLogo({ size = "sm", priority = false, showText = false }: BrandLogoProps) {
   const [imageUnavailable, setImageUnavailable] = useState(false);
   const dimensions = sizeClasses[size];
 
   return (
-    <div
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-full p-[3px] ${
-        size === "hero" ? "animate-logo-pulse" : ""
-      } ${dimensions.outer}`}
-    >
-      {dimensions.showOrbit ? (
-        <span
-          aria-hidden="true"
-          className="animate-logo-orbit pointer-events-none absolute -inset-1 rounded-full opacity-75"
-          style={{
-            background:
-              "conic-gradient(from 0deg, rgba(79,142,247,0.85), rgba(224,172,88,0.75), rgba(79,142,247,0.12), rgba(79,142,247,0.85))",
-            mask: "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px))",
-            WebkitMask:
-              "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px))",
-          }}
-        />
-      ) : null}
-
-      <div className="relative h-full w-full overflow-hidden rounded-full bg-navy ring-2 ring-zeltrio/55 shadow-[0_8px_24px_-8px_rgba(79,142,247,0.55)]">
-        {imageUnavailable ? (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-navy text-center text-ink">
-            <span
-              className={`font-display font-bold tracking-tight text-zeltrio-bright ${dimensions.text}`}
-            >
+    <div className="inline-flex items-center gap-3">
+      <div
+        className={`relative inline-flex shrink-0 items-center justify-center rounded-full bg-white p-0.5 border border-[#E2E8F0] shadow-sm ${dimensions.outer}`}
+      >
+        <div className="relative h-full w-full overflow-hidden rounded-full">
+          {imageUnavailable ? (
+            <div className="flex h-full w-full items-center justify-center bg-[#102A43] text-white font-bold text-sm">
               Z
-            </span>
-            {size === "hero" ? (
-              <span className="mt-1 text-xs font-bold tracking-widest uppercase text-gold">
-                Zeltrio
-              </span>
-            ) : null}
-          </div>
-        ) : (
-          <Image
-            src={siteConfig.logoPath}
-            alt="Zeltrio Digital Services Official Circular Brand Logo"
-            width={dimensions.px}
-            height={dimensions.px}
-            priority={priority}
-            sizes={`${dimensions.px}px`}
-            onError={() => setImageUnavailable(true)}
-            className="h-full w-full scale-[1.03] object-cover"
-          />
-        )}
+            </div>
+          ) : (
+            <Image
+              src="/images/zeltrio-logo.jpg"
+              alt="Zeltrio Digital Services Official Brand Logo"
+              width={dimensions.px}
+              height={dimensions.px}
+              priority={priority}
+              sizes={`${dimensions.px}px`}
+              onError={() => setImageUnavailable(true)}
+              className="h-full w-full object-cover"
+            />
+          )}
+        </div>
       </div>
+
+      {showText ? (
+        <div className="flex flex-col text-left">
+          <span className={`font-display font-bold tracking-tight text-[#102A43] ${dimensions.textSize}`}>
+            {siteConfig.brandName}
+          </span>
+          <span className={`font-semibold tracking-wider uppercase text-[#64748B] ${dimensions.subTextSize}`}>
+            {siteConfig.subtitle}
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }

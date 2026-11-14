@@ -2,23 +2,18 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/schema";
-import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
-import { SocialLogoButtons } from "@/components/brand/SocialLogoButtons";
 import { InquiryForm } from "@/components/contact/InquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { RevealOnScroll } from "@/components/ui/InteractiveMotion";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact and Project Consultation",
+  title: "Contact & Technical Scope Consultation",
   description:
-    "Start a project with Zeltrio Digital Services. Request a consultation for Website Development, SEO Services, Digital Marketing, Influencer Launches, or Business Automation.",
+    "Schedule a technical consultation with Zeltrio Digital Services. Direct senior engineering review for Next.js Web Development, SEO, and Business Automation.",
   path: "/contact",
   keywords: [
     "contact Zeltrio",
     "website consultation",
     "SEO agency inquiry",
-    "influencer launch agency",
     "business automation quote",
   ],
 });
@@ -26,26 +21,26 @@ export const metadata: Metadata = buildPageMetadata({
 const consultationSteps = [
   {
     step: "01",
-    title: "Manual Website & Brief Audit",
+    title: "Technical Discovery & Brief",
     detail:
-      "Send your existing URL or launch idea. A real developer reviews page speed, mobile layout, search structure, and inquiry friction.",
+      "Send your current URL or project goals. A senior engineer audits your code structure, mobile speed, search indexing, and lead intake flow.",
   },
   {
     step: "02",
-    title: "Plain-English Findings",
+    title: "Actionable Audit Report",
     detail:
-      "Within one business day, you receive specific takeaways on what is slowing visitors down and which fixes matter most first.",
+      "Within 4 business hours, you receive a direct technical assessment highlighting high-priority bottlenecks and quick-win fixes.",
   },
   {
     step: "03",
-    title: "Clear Build Scope (Optional)",
+    title: "Fixed Scope & Milestone Roadmap",
     detail:
-      "If you decide to build with Zeltrio, we follow up with a grounded timeline and transparent scope with zero high-pressure sales.",
+      "If you choose to partner with Zeltrio, you receive a transparent fixed-price proposal with predictable milestone deadlines and zero upsell pressure.",
   },
 ];
 
 interface ContactPageProps {
-  searchParams?: Promise<{ topic?: string }>;
+  searchParams?: Promise<{ topic?: string; service?: string; package?: string }>;
 }
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
@@ -64,122 +59,87 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <section className="relative overflow-hidden border-b border-rule bg-canvas/45 py-16 backdrop-blur-[2px] sm:py-20">
-        <div className="pointer-events-none absolute inset-0">
-          <BackgroundPhoto
-            src={siteConfig.heroBackgroundPath}
-            alt="Zeltrio Digital Services team reviewing client briefs in studio light"
-            priority
-            className="opacity-14"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-r from-canvas/85 via-canvas/75 to-surface/75"
-          />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-4 text-left sm:px-6 lg:px-8">
-          <p className="animate-hero-enter text-xs font-bold tracking-widest uppercase text-gold">
-            Free Website Audit & Project Desk
-          </p>
-          <h1 className="animate-hero-enter-delay-1 mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-            Request a Free Website Audit or Scope a New Build
+      {/* Header */}
+      <section className="border-b border-[#E2E8F0] bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <span className="badge-cobalt">Direct Engineering Desk</span>
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl">
+            Schedule a Technical Consultation <br />
+            <span className="text-[#2563EB]">or Request a Fixed-Scope Quote</span>
           </h1>
-          <p className="animate-hero-enter-delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-slate">
-            Drop your current website URL for a practical teardown, or tell us
-            about a new service business site or creator launch you want built
-            from scratch. We reply within one business day.
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#64748B]">
+            Speak directly with a senior web engineer. We review all submissions
+            within 4 business hours and deliver fixed-price milestone blueprints.
           </p>
         </div>
       </section>
 
-      <section className="relative bg-surface/55 py-16 backdrop-blur-[2px] sm:py-20">
+      {/* Form & Consultation Protocol */}
+      <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          {/* Left Column: Direct Info & Protocol */}
           <div className="space-y-6 text-left lg:col-span-5">
-            <RevealOnScroll>
-              <SpotlightCard className="surface-glass rounded-2xl border border-rule-strong p-7">
-                <p className="text-xs font-bold tracking-widest uppercase text-gold">
-                  What Happens Next
-                </p>
-                <div className="mt-5 divide-y divide-rule border-t border-rule">
-                  {consultationSteps.map((item) => (
-                    <div key={item.step} className="py-4">
-                      <span className="text-xs font-bold tracking-widest uppercase text-zeltrio-bright">
-                        Step {item.step}
-                      </span>
-                      <h2 className="mt-1 font-display text-base font-bold text-ink">
+            <div className="enterprise-card p-7">
+              <span className="badge-navy">Review Protocol</span>
+              <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-[#102A43]">
+                What Happens After You Submit
+              </h2>
+              <div className="mt-6 space-y-6">
+                {consultationSteps.map((item) => (
+                  <div key={item.step} className="flex gap-4">
+                    <span className="font-display text-lg font-extrabold text-[#2563EB]">
+                      {item.step}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-sm font-bold text-[#102A43]">
                         {item.title}
-                      </h2>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate">
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
                         {item.detail}
                       </p>
                     </div>
-                  ))}
-                </div>
-              </SpotlightCard>
-            </RevealOnScroll>
-
-            <RevealOnScroll delayMs={100}>
-              <SpotlightCard
-                accent="gold"
-                className="surface-glass rounded-2xl border border-gold/25 p-7 text-ink"
-              >
-                <p className="text-xs font-bold tracking-widest uppercase text-gold">
-                  Direct Inquiry Channels
-                </p>
-                <h2 className="mt-2 font-display text-xl font-bold">
-                  {siteConfig.legalName}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate">
-                  Serving businesses and creators from {siteConfig.businessCity}
-                  , {siteConfig.businessCountry} and globally through remote
-                  delivery.
-                </p>
-
-                <div className="mt-5 space-y-2 border-t border-rule pt-5 text-sm">
-                  <p className="text-xs font-bold tracking-wider uppercase text-muted">
-                    {siteConfig.inquiryEmails.length > 1
-                      ? "Primary Desk Emails"
-                      : "Primary Desk Email"}
-                  </p>
-                  {siteConfig.inquiryEmails.map((email) => (
-                    <p key={email}>
-                      <a
-                        href={`mailto:${email}`}
-                        className="wrap-anywhere font-semibold text-zeltrio-bright transition-colors hover:text-gold-bright"
-                      >
-                        {email}
-                      </a>
-                    </p>
-                  ))}
-                </div>
-
-                <div className="mt-6 space-y-4">
-                  <a
-                    href={siteConfig.inquiryMailtoHref}
-                    className="btn-primary w-full px-4 py-3 text-xs uppercase tracking-wider"
-                  >
-                    Compose Direct Inquiry Email
-                  </a>
-
-                  <div className="flex items-center justify-between border-t border-rule pt-4">
-                    <span className="text-xs font-bold tracking-widest uppercase text-muted">
-                      Social
-                    </span>
-                    <SocialLogoButtons size="md" />
                   </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="enterprise-card p-7">
+              <span className="badge-navy">Direct Engineering Contacts</span>
+              <h3 className="mt-3 font-display text-lg font-bold text-[#102A43]">
+                Official Agency Desk
+              </h3>
+              <dl className="mt-4 space-y-3 text-sm">
+                <div>
+                  <dt className="text-xs font-semibold text-[#64748B]">Inquiry Email</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={`mailto:${siteConfig.contactEmail}`}
+                      className="font-bold text-[#2563EB] hover:text-[#1D4ED8]"
+                    >
+                      {siteConfig.contactEmail}
+                    </a>
+                  </dd>
                 </div>
-              </SpotlightCard>
-            </RevealOnScroll>
+                <div>
+                  <dt className="text-xs font-semibold text-[#64748B]">Headquarters</dt>
+                  <dd className="mt-0.5 font-medium text-[#102A43]">
+                    {siteConfig.businessCity}, {siteConfig.businessRegion},{" "}
+                    {siteConfig.businessCountry}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold text-[#64748B]">Response SLA</dt>
+                  <dd className="mt-0.5 font-bold text-[#059669]">
+                    &lt; 4 Business Hours
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
 
+          {/* Right Column: Inquiry Form */}
           <div className="lg:col-span-7">
-            <RevealOnScroll delayMs={80}>
-              <InquiryForm
-                inquiryEmails={siteConfig.inquiryEmails}
-                initialServiceInterest={initialServiceInterest}
-              />
-            </RevealOnScroll>
+            <InquiryForm initialServiceInterest={initialServiceInterest} />
           </div>
         </div>
       </section>
