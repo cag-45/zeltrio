@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 
 export const size = {
-  width: 32,
-  height: 32,
+  width: 96,
+  height: 96,
 };
 
 export const contentType = "image/png";
@@ -20,17 +20,17 @@ export default function Icon() {
           justifyContent: "center",
           borderRadius: "50%",
           background: "#ffffff",
-          border: "2px solid #0077e6",
+          border: "4px solid #2563eb",
         }}
       >
         {/* Orbital swoosh ring */}
         <div
           style={{
             position: "absolute",
-            width: "25px",
-            height: "9px",
+            width: "74px",
+            height: "26px",
             borderRadius: "50%",
-            border: "1.5px solid #0084ff",
+            border: "3px solid #3b82f6",
             transform: "rotate(-22deg)",
             opacity: 0.9,
           }}
@@ -38,8 +38,8 @@ export default function Icon() {
         {/* Monogram Z */}
         <div
           style={{
-            color: "#031a3b",
-            fontSize: 19,
+            color: "#102a43",
+            fontSize: 54,
             fontWeight: 900,
             fontFamily: "sans-serif",
             display: "flex",
@@ -51,11 +51,12 @@ export default function Icon() {
         <div
           style={{
             position: "absolute",
-            top: "4px",
-            right: "4px",
-            width: "3px",
-            height: "3px",
-            background: "#0084ff",
+            top: "12px",
+            right: "12px",
+            width: "8px",
+            height: "8px",
+            background: "#2563eb",
+            borderRadius: "2px",
           }}
         />
       </div>
