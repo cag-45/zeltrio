@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
+import { RevealOnScroll } from "@/components/ui/InteractiveMotion";
 
 interface ServiceTab {
   id: string;
@@ -14,6 +16,7 @@ interface ServiceTab {
   techStack: string[];
   imagePath: string;
   imageAlt: string;
+  caption: string;
   summary: string;
   roiStatement: string;
 }
@@ -22,86 +25,90 @@ const serviceTabs: ServiceTab[] = [
   {
     id: "web-dev",
     index: "01",
-    title: "Web Application & Website Development",
+    title: "Web Application & Platform Development",
     badge: "Core Flagship",
-    timeline: "2 to 4 Weeks",
+    timeline: "2 to 5 Weeks",
     summary:
-      "Bespoke business websites, client portals, and e-commerce platforms engineered on Next.js. We don't use clunky WordPress templates or slow drag-and-drop builders.",
+      "Bespoke business websites, D2C storefronts, and custom full-stack web platforms engineered on Next.js & TypeScript—replacing slow drag-and-drop templates.",
     deliverables: [
-      "Custom UI/UX system designed in Figma tailored to your brand",
-      "Production-ready Next.js 15 & React 19 responsive codebase",
-      "Pre-launch Core Web Vitals check (LCP < 1.2s, 95+ Lighthouse)",
-      "Headless CMS integration or structured Markdown editing",
+      "Custom UI/UX design system built in Figma around your brand",
+      "Production Next.js & React 19 responsive TypeScript codebase",
+      "Pre-launch Core Web Vitals optimization (LCP < 1.2s, 95+ targets)",
+      "Clean API integrations, authentication & interactive estimators",
       "Full GitHub repository handover with 100% code ownership",
     ],
     techStack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Vercel Edge"],
-    imagePath: "/images/mockup-web-engineering.svg",
-    imageAlt: "Next.js TypeScript code editor and live certified enterprise website preview",
+    imagePath: "/images/service-website-development.jpg",
+    imageAlt: "Clean modern website interface running on a laptop in a minimalist IT studio",
+    caption: "Custom codebases engineered from scratch—zero generic builder templates.",
     roiStatement:
-      "Eliminates slow bounce rates, protects your brand reputation, and guarantees that mobile visitors can browse and submit inquiries without friction.",
+      "Eliminates mobile bounce rates, establishes immediate buyer trust, and scales from marketing sites to custom real-time web apps.",
   },
   {
     id: "seo",
     index: "02",
     title: "SEO Architecture & Search Visibility",
     badge: "Organic Pipeline",
-    timeline: "4-Week Sprint + Ongoing",
+    timeline: "2–4 Week Foundation + Growth",
     summary:
-      "Full-funnel technical and local search architecture that puts your company in front of high-intent commercial buyers without paying per click forever.",
+      "Full-funnel technical and local search architecture engineered to help high-intent buyers find your business ahead of competing agencies.",
     deliverables: [
-      "Technical site audit, crawl error fixes & XML sitemap generation",
-      "JSON-LD structured schema markup (LocalBusiness, Service, Medical)",
-      "High-intent commercial keyword cluster mapping & content structure",
-      "Google Business Profile optimization & Local 3-Pack placement",
-      "Google Search Console & GA4 tracking dashboard setup with monthly reports",
+      "Technical site audit, clean crawl directives & dynamic XML sitemaps",
+      "JSON-LD structured schema markup (Organization, Service, FAQ, Local)",
+      "High-intent commercial keyword clustering & metadata optimization",
+      "Google Business Profile setup & local map pack positioning",
+      "Google Search Console & GA4 telemetry reporting",
     ],
-    techStack: ["Google Search Console", "JSON-LD Schema", "Screaming Frog", "GA4", "Local Citations"],
-    imagePath: "/images/mockup-seo-dashboard.svg",
-    imageAlt: "Google Search Console growth dashboard with keyword rankings and traffic curves",
+    techStack: ["Search Console", "JSON-LD Schema", "Core Web Vitals", "GA4", "Local SEO"],
+    imagePath: "/images/service-seo-services.jpg",
+    imageAlt: "SEO specialist analyzing organic search growth metrics on laptop alongside strategy notes",
+    caption: "Technical crawl hygiene paired with commercial buyer-intent search architecture.",
     roiStatement:
-      "Captures customers actively searching for your high-ticket services on Google, lowering your blended customer acquisition cost permanently.",
+      "Builds compounding organic search visibility across local and national buyer queries without paying for every single click.",
   },
   {
     id: "marketing",
     index: "03",
-    title: "Targeted Performance Marketing",
-    badge: "Demand Generation",
-    timeline: "1-Week Launch + Optimization",
+    title: "Digital Marketing & Creator Launch",
+    badge: "Demand & Brand",
+    timeline: "10-Day Launch Cadence",
     summary:
-      "Direct-response paid advertising campaigns across Google Search, Meta, and LinkedIn, paired with dedicated conversion-focused landing pages.",
+      "Performance ad funnels, editorial social creatives, and coordinated influencer/creator launch journeys unified around measurable conversion goals.",
     deliverables: [
-      "Dedicated high-converting campaign landing page design",
-      "Server-side conversion tracking via Meta Conversions API & GA4",
-      "Ad copy messaging, value hooks, and visual creative asset design",
-      "Granular keyword match-type structuring and negative keyword filtering",
-      "Bi-weekly ROAS, CPA, and pipeline attribution reporting",
+      "Dedicated high-converting campaign landing pages aligned to ad hooks",
+      "Instagram management, editorial carousels & visual brand consistency",
+      "Complete influencer & creator launch hub setup in one coordinated sprint",
+      "Conversion tracking across GA4, UTM attribution & Meta CAPI",
+      "Clear cost-per-lead & inquiry quality performance reporting",
     ],
-    techStack: ["Google Search Ads", "Meta Ads Manager", "Meta CAPI", "GA4", "UTM Tracking"],
-    imagePath: "/images/mockup-marketing-funnel.svg",
-    imageAlt: "Performance marketing funnel dashboard showing conversion attribution and ROAS",
+    techStack: ["Meta Ads", "Instagram Systems", "GA4 Attribution", "Landing Pages", "UTM Ops"],
+    imagePath: "/images/service-digital-marketing.jpg",
+    imageAlt: "Creative digital marketing studio desk showing campaign layouts, color swatches, and tablet mockups",
+    caption: "Cohesive visual campaigns designed to look editorial—never generic AI templates.",
     roiStatement:
-      "Converts ad spend directly into verified sales calls and qualified consultations, eliminating budget waste on irrelevant clicks.",
+      "Connects attention directly to qualified consultation bookings and measurable commercial demand.",
   },
   {
     id: "automation",
     index: "04",
-    title: "Business Process & Lead Automation",
+    title: "CRM & Business Process Automation",
     badge: "Efficiency Engine",
-    timeline: "1 to 2 Weeks",
+    timeline: "1 to 3 Weeks",
     summary:
-      "Automated operational pipelines that instantly route incoming leads to WhatsApp, sync records to your CRM, and book meetings on your calendar.",
+      "Automated operational workflows built with n8n, webhooks, and WhatsApp Cloud API that route inquiries to your team and CRM in seconds.",
     deliverables: [
-      "Instant WhatsApp / SMS notifications the moment a lead submits a form (<15s)",
-      "Automated CRM sync (HubSpot, Zoho, Salesforce, or Google Sheets)",
-      "Calendar booking synchronization with automatic appointment reminders",
-      "Custom API webhooks with fallback error logging and data sanitization",
-      "Comprehensive team operating documentation and 30-day workflow support",
+      "Instant WhatsApp Business lead alerts & automated prospect confirmations",
+      "n8n workflow orchestration syncing leads to HubSpot, Zoho, or Sheets",
+      "Automated calendar appointment scheduling & pre-call reminders",
+      "Custom API webhooks with structured error handling & data validation",
+      "Complete workflow documentation & 30-day post-launch support",
     ],
-    techStack: ["WhatsApp Cloud API", "HubSpot / Zoho", "Google Calendar API", "Zapier / Make", "Edge Webhooks"],
-    imagePath: "/images/mockup-automation-pipeline.svg",
-    imageAlt: "Lead intake webhook automation pipeline diagram with execution logs",
+    techStack: ["n8n Workflows", "WhatsApp API", "HubSpot / Zoho", "Webhooks", "Calendar API"],
+    imagePath: "/images/service-business-automation.jpg",
+    imageAlt: "Mobile consultation booking and WhatsApp CRM automation running beside a studio display",
+    caption: "Every website inquiry captured, structured in your CRM, and routed in <30 seconds.",
     roiStatement:
-      "Responds to incoming prospects within seconds when purchase intent is highest, recovering 30+ hours per month of manual staff data entry.",
+      "Eliminates dropped inbound leads after business hours and recovers hours of manual staff data entry every week.",
   },
 ];
 
@@ -110,20 +117,31 @@ export function ServicesGridSection() {
   const activeService = serviceTabs.find((tab) => tab.id === activeTabId) || serviceTabs[0];
 
   return (
-    <section id="services" className="border-b border-[#E2E8F0] bg-white py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="services" className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-16 lg:py-24">
+      {/* Subtle Animated HD Studio Background */}
+      <BackgroundPhoto
+        src="/images/it-hd/it-executive-review.jpg"
+        alt="Technical team reviewing performance metrics"
+        animate
+        tone="light"
+        className="opacity-[0.05]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/95 via-white/85 to-white/95"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl">
+        <RevealOnScroll className="max-w-3xl">
           <span className="badge-cobalt">Clear Service Architecture</span>
           <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#102A43] sm:text-4xl">
             Understand Exactly What You Are Paying For
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#64748B]">
-            No ambiguous &quot;digital strategy&quot; invoices. Every service we offer comes with
-            a defined list of technical deliverables, fixed turnaround timelines, verified tech stacks,
-            and 100% code ownership.
+            No vague retainer invoices. Every Zeltrio engagement comes with defined technical deliverables, realistic turnaround timelines, verified tech stacks, and 100% ownership.
           </p>
-        </div>
+        </RevealOnScroll>
 
         {/* Tab Navigation Selector */}
         <div className="mt-10 flex flex-wrap gap-2 border-b border-[#E2E8F0] pb-4">
@@ -137,7 +155,7 @@ export function ServicesGridSection() {
                 className={`flex items-center gap-2.5 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all ${
                   isActive
                     ? "bg-[#102A43] text-white shadow-sm"
-                    : "bg-[#F8FAFC] text-[#475569] hover:bg-[#F1F5F9] hover:text-[#102A43]"
+                    : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:bg-[#F1F5F9] hover:text-[#102A43]"
                 }`}
               >
                 <span
@@ -154,14 +172,14 @@ export function ServicesGridSection() {
         </div>
 
         {/* Active Service Detailed Architecture Card */}
-        <div className="mt-8 grid grid-cols-1 gap-8 rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] p-6 lg:grid-cols-12 lg:gap-10 lg:p-8">
+        <div className="mt-8 grid grid-cols-1 gap-8 rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC]/95 p-6 shadow-sm backdrop-blur-xs lg:grid-cols-12 lg:gap-10 lg:p-8">
           {/* Left Details */}
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="badge-cobalt">{activeService.badge}</span>
                 <span className="text-xs font-semibold text-[#64748B]">
-                  Estimated Turnaround: <strong className="text-[#102A43]">{activeService.timeline}</strong>
+                  Turnaround: <strong className="text-[#102A43]">{activeService.timeline}</strong>
                 </span>
               </div>
 
@@ -217,7 +235,7 @@ export function ServicesGridSection() {
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center gap-4">
+              <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
                   href={`/contact?topic=${activeService.id}`}
                   className="btn-primary text-sm"
@@ -234,22 +252,31 @@ export function ServicesGridSection() {
             </div>
           </div>
 
-          {/* Right Visual Representation (Non-AI, Realistic Graphic) */}
+          {/* Right Visual Representation (Real HD Studio Photography) */}
           <div className="flex flex-col justify-center lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#CBD5E1] bg-white shadow-md">
+            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#CBD5E1] bg-white shadow-md">
               <Image
                 key={activeService.id}
                 src={activeService.imagePath}
                 alt={activeService.imageAlt}
                 fill
-                unoptimized
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain p-2 transition-opacity duration-150"
+                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102A43]/75 via-transparent to-transparent"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 border-t border-white/15 bg-[#102A43]/90 px-4 py-3 text-white backdrop-blur-md">
+                <span className="text-xs font-semibold">{activeService.caption}</span>
+                <span className="shrink-0 font-mono text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
+                  0{activeService.index.replace(/^0/, "")}
+                </span>
+              </div>
             </div>
-            <p className="mt-2 text-center text-xs text-[#64748B]">
-              Actual production artifact architecture provided upon project handover.
+            <p className="mt-2.5 text-center text-xs text-[#64748B]">
+              Production systems delivered with documentation and full repository access.
             </p>
           </div>
         </div>

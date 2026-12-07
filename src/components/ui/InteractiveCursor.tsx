@@ -3,14 +3,19 @@
 import { useEffect, useRef } from "react";
 
 const INTERACTIVE_SELECTOR =
-  "a, button, input, select, textarea, summary, [role='button'], [data-interactive='true']";
+  "a, button, input, select, textarea, summary, [role='button']";
 
 export function InteractiveCursor() {
   const dotRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const finePointer = window.matchMedia("(pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (!finePointer.matches || reducedMotion.matches) {
+      return;
+    }
 
     let mouseX = -100;
     let mouseY = -100;
@@ -20,7 +25,6 @@ export function InteractiveCursor() {
     let isInteractive = false;
     let isPressed = false;
     let frameId = 0;
-    let touchFadeTimer: ReturnType<typeof setTimeout> | null = null;
 
     const stopLoop = () => {
       if (frameId) {
@@ -40,26 +44,34 @@ export function InteractiveCursor() {
     };
 
     const updateVisuals = () => {
-      if (document.hidden || !isVisible || reducedMotion.matches) {
+      if (
+        document.hidden ||
+        !isVisible ||
+        reducedMotion.matches ||
+        !finePointer.matches
+      ) {
         frameId = 0;
         return;
       }
 
-      ringX += (mouseX - ringX) * 0.22;
-      ringY += (mouseY - ringY) * 0.22;
+      ringX += (mouseX - ringX) * 0.2;
+      ringY += (mouseY - ringY) * 0.2;
 
       if (dotRef.current) {
-        const dotScale = isPressed ? 0.75 : isInteractive ? 1.4 : 1;
+        const dotScale = isPressed ? 0.75 : isInteractive ? 1.25 : 1;
         dotRef.current.style.opacity = "1";
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${dotScale})`;
       }
 
       if (ringRef.current) {
-        const ringScale = isPressed ? 0.88 : isInteractive ? 1.7 : 1;
-        ringRef.current.style.opacity = isInteractive ? "0.9" : "0.55";
+        const ringScale = isPressed ? 0.85 : isInteractive ? 1.55 : 1;
+        ringRef.current.style.opacity = isInteractive ? "0.95" : "0.65";
         ringRef.current.style.borderColor = isInteractive
-          ? "rgba(224, 172, 88, 0.9)"
-          : "rgba(117, 170, 255, 0.7)";
+          ? "rgba(37, 99, 235, 0.9)"
+          : "rgba(96, 165, 250, 0.65)";
+        ringRef.current.style.backgroundColor = isInteractive
+          ? "rgba(37, 99, 235, 0.12)"
+          : "transparent";
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${ringScale})`;
       }
 
@@ -67,19 +79,24 @@ export function InteractiveCursor() {
     };
 
     const ensureLoop = () => {
-      if (!frameId && isVisible && !document.hidden && !reducedMotion.matches) {
+      if (
+        !frameId &&
+        isVisible &&
+        !document.hidden &&
+        !reducedMotion.matches &&
+        finePointer.matches
+      ) {
         frameId = window.requestAnimationFrame(updateVisuals);
       }
     };
 
     const handleMove = (event: PointerEvent) => {
-      if (reducedMotion.matches) {
+      if (event.pointerType !== "mouse") {
+        hideVisuals();
+        stopLoop();
         return;
       }
-      if (touchFadeTimer) {
-        clearTimeout(touchFadeTimer);
-        touchFadeTimer = null;
-      }
+
       mouseX = event.clientX;
       mouseY = event.clientY;
       if (!isVisible) {
@@ -94,37 +111,15 @@ export function InteractiveCursor() {
     };
 
     const handleDown = (event: PointerEvent) => {
-      if (reducedMotion.matches) {
+      if (event.pointerType !== "mouse") {
         return;
       }
-      if (touchFadeTimer) {
-        clearTimeout(touchFadeTimer);
-        touchFadeTimer = null;
-      }
       isPressed = true;
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-      if (!isVisible) {
-        ringX = mouseX;
-        ringY = mouseY;
-      }
-      isVisible = true;
-      const target = event.target as HTMLElement | null;
-      isInteractive = Boolean(target && target.closest(INTERACTIVE_SELECTOR));
       ensureLoop();
     };
 
-    const handleUp = (event: PointerEvent) => {
+    const handleUp = () => {
       isPressed = false;
-      // On touch devices (smartphones and tablets), gently fade out ring after touch ends
-      if (event.pointerType === "touch") {
-        touchFadeTimer = setTimeout(() => {
-          if (!isPressed) {
-            hideVisuals();
-            stopLoop();
-          }
-        }, 450);
-      }
     };
 
     const handleLeave = () => {
@@ -139,47 +134,35 @@ export function InteractiveCursor() {
       }
     };
 
-    const handlePreferenceChange = () => {
-      if (reducedMotion.matches) {
-        hideVisuals();
-        stopLoop();
-      }
-    };
-
     window.addEventListener("pointermove", handleMove, { passive: true });
     window.addEventListener("pointerdown", handleDown, { passive: true });
     window.addEventListener("pointerup", handleUp, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
     document.addEventListener("visibilitychange", handleVisibility);
-    reducedMotion.addEventListener("change", handlePreferenceChange);
 
     return () => {
       stopLoop();
-      if (touchFadeTimer) {
-        clearTimeout(touchFadeTimer);
-      }
       window.removeEventListener("pointermove", handleMove);
       window.removeEventListener("pointerdown", handleDown);
       window.removeEventListener("pointerup", handleUp);
       document.removeEventListener("mouseleave", handleLeave);
       document.removeEventListener("visibilitychange", handleVisibility);
-      reducedMotion.removeEventListener("change", handlePreferenceChange);
     };
   }, []);
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[70] overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[70] hidden overflow-hidden md:block"
     >
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 h-8 w-8 rounded-full border border-zeltrio-bright/65 bg-zeltrio/5 transition-colors duration-200 will-change-transform"
+        className="fixed top-0 left-0 h-7 w-7 rounded-full border border-[#60A5FA]/70 transition-colors duration-150 will-change-transform"
         style={{ opacity: 0 }}
       />
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 h-2 w-2 rounded-full bg-gold shadow-[0_0_12px_rgba(224,172,88,0.85)] will-change-transform"
+        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#2563EB] shadow-[0_0_8px_rgba(37,99,235,0.65)] will-change-transform"
         style={{ opacity: 0 }}
       />
     </div>

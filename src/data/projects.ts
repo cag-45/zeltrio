@@ -1,130 +1,109 @@
 import type { SampleProject } from "@/types";
 
-export const sampleProjectsData: SampleProject[] = [
+export const realClientProjects: SampleProject[] = [
   {
-    id: "clinic-booking-architecture",
-    slug: "clinic-booking-architecture",
-    label: "Sample Project · Reference Build",
-    niche: "Local Service & Clinics",
-    title: "Multi-Treatment Clinic Website & 3-Tap Booking Intake",
+    id: "vr-fresh-creamery",
+    slug: "vr-fresh-creamery",
+    label: "Live Client Delivery",
+    category: "web-crm",
+    categoryLabel: "Web Dev & CRM Automation",
+    client: "VR Fresh Creamery",
+    niche: "Artisanal Food & Event Catering",
+    title: "Direct-to-Consumer Storefront & WhatsApp CRM Catering Automation",
     summary:
-      "Reference architecture showing how a dental or physiotherapy clinic can replace a slow brochure site with treatment-focused pages, transparent pricing guides, and instant mobile booking.",
+      "Production website and automated CRM lead-routing pipeline for an artisanal 0%-added-sugar fresh cream gelato parlour in Hyderabad—combining flavour discovery, a live bulk party-tub estimator, and instant WhatsApp CRM dispatch.",
     challenge:
-      "Many local clinics lose mobile visitors to buried phone numbers, heavy unoptimized stock galleries, and generic contact forms that never get answered outside desk hours.",
+      "Local food & catering inquiries arrived piecemeal across phone calls and manual messages. Event planners had no instant way to calculate 5-litre tub quantities or send structured party orders without back-and-forth calls.",
     solution:
-      "We structured clean treatment landing pages, sticky mobile click-to-call and WhatsApp appointment routing, LocalBusiness JSON-LD schema, and pre-rendered pages so patients reach booking in under three taps.",
+      "Engineered a responsive storefront featuring interactive flavour showcases (Mulberry Delight, Tender Coconut Malai, Pink Guava, Fresh Sitaphal), a live 15–300+ guest catering estimator, and automated WhatsApp & CRM inquiry routing that logs customer flavour selections and headcount directly to the operations desk.",
     deliverables: [
-      "Treatment-specific service pages with FAQ schema",
-      "3-tap mobile appointment & WhatsApp intake",
-      "LocalBusiness structured data & XML sitemap",
-      "Accessible contrast & keyboard-ready navigation",
+      "Custom storefront with signature flavour & 5L tub showcase",
+      "Interactive guest-count catering estimator (15 to 300+ guests)",
+      "Real-time WhatsApp & CRM inquiry workflow automation",
+      "Local SEO metadata, Google Maps integration & mobile speed tuning",
     ],
     measuredSpecs: [
-      { metric: "Lab Performance Target", value: "98 / 100 Lighthouse" },
-      { metric: "Mobile Booking Flow", value: "3 Taps to Request" },
-      { metric: "Media Delivery", value: "AVIF / WebP Sized" },
-      { metric: "Lead Routing", value: "Email + WhatsApp Alert" },
+      { metric: "Scope", value: "Web + CRM Flow" },
+      { metric: "Order Routing", value: "Instant WhatsApp" },
+      { metric: "Catering Tool", value: "15–300+ Guests" },
+      { metric: "Platform", value: "Live Production" },
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "JSON-LD"],
-    imagePath: "/images/service-website-development.jpg",
+    stack: ["Next.js", "TypeScript", "WhatsApp CRM Flow", "n8n Automation", "Local SEO"],
+    imagePath: "/images/project-vrfresh.png",
     imageAlt:
-      "Reference website architecture for a multi-treatment service clinic on desktop and mobile",
-    disclaimer:
-      "Concept reference build showing our standard architecture and pre-launch lab audit targets — not a fabricated client claim.",
-    demoUrl: "/demos/clinic",
+      "VR Fresh Creamery live production website showing fresh cream gelato flavours and WhatsApp CRM order integration",
+    liveUrl: "https://www.vrfreshcreamery.co.in",
+    browserHost: "www.vrfreshcreamery.co.in",
   },
   {
-    id: "regional-service-lead-hub",
-    slug: "regional-service-lead-hub",
-    label: "Sample Project · Reference Build",
-    niche: "Local Service & Clinics",
-    title: "Regional Service Business Portal & Area Search Structure",
+    id: "silver-speciality-coffee",
+    slug: "silver-speciality-coffee",
+    label: "Live Client Design",
+    category: "design",
+    categoryLabel: "Website Design",
+    client: "SILVER Specialty Coffee",
+    niche: "Hospitality & Specialty Cafe",
+    title: "Minimalist Editorial Cafe Website & Categorized Seasonal Menu",
     summary:
-      "A conversion-first build designed for home service, advisory, and B2B field teams that rely on steady quote requests across specific cities and neighborhoods.",
+      "Editorial website design crafted for a signature specialty coffee house in Jubilee Hills, Hyderabad—translating calm architectural concrete interiors into a serene digital experience with a 6-category menu and instant visitor actions.",
     challenge:
-      "Service firms often bury all locations on one vague page, miss urgent phone inquiries while teams are on-site, and rank poorly for city-specific service searches.",
+      "Hospitality brands often suffer from cluttered PDF menus and bloated booking templates that fail to convey their physical space and slow down mobile guests searching for directions or menu pricing.",
     solution:
-      "We organize clean service-plus-location hierarchy, clear scope estimators, and an automated inquiry pipeline that logs every request into Google Sheets while alerting the desk immediately.",
+      "Designed a restrained, editorial off-white and deep olive visual system highlighting Silver's ambience photography, quick-action bar (Directions, Call, Menu, Reviews, Share), 6-category beverage & kitchen menu, and multi-platform review credibility (Swiggy, Zomato, Justdial, Google).",
     deliverables: [
-      "City and service-line SEO landing templates",
-      "Structured quote intake with urgency selection",
-      "Automated Google Sheets & email alert webhook",
-      "Clean Core Web Vitals baseline across templates",
+      "Bespoke editorial typography & color system matching cafe ambience",
+      "6-category structured digital menu (Espresso, Cold Brew, Pour Overs, Teas)",
+      "One-tap mobile action bar (Directions, Call, Menu, Reviews)",
+      "Curated ambience gallery & multi-platform rating integration",
     ],
     measuredSpecs: [
-      { metric: "Lab SEO & Best Practices", value: "100 / 100 Checks" },
-      { metric: "Service Area Schema", value: "Verified Markup" },
-      { metric: "CRM / Sheet Logging", value: "Instant Webhook" },
-      { metric: "Form Accessibility", value: "WCAG AA Labels" },
+      { metric: "Focus", value: "Editorial UI/UX" },
+      { metric: "Menu Structure", value: "6 Categories" },
+      { metric: "Mobile Actions", value: "1-Tap Call / Map" },
+      { metric: "Status", value: "Live Production" },
     ],
-    stack: ["Next.js", "App Router API", "Google Sheets Webhook", "SEO Schema"],
-    imagePath: "/images/service-seo-services.jpg",
+    stack: ["Editorial UI Design", "Responsive Layout", "Menu Architecture", "Local Discovery"],
+    imagePath: "/images/project-silvercoffee.png",
     imageAlt:
-      "Reference architecture showing regional search optimization and structured service inquiry routing",
-    disclaimer:
-      "Concept reference build demonstrating our technical SEO and lead-capture workflow — not an invented client review.",
+      "SILVER Specialty Coffee Jubilee Hills editorial website design showcasing minimal typography and cafe actions",
+    liveUrl: "https://silverspecialitycoffee.lovable.app/",
+    browserHost: "silverspecialitycoffee.lovable.app",
   },
   {
-    id: "founder-brand-storefront",
-    slug: "founder-brand-storefront",
-    label: "Sample Project · Reference Build",
-    niche: "Founder & Creator Brands",
-    title: "Founder-Led Product Brand Hub & Paid Campaign Landing System",
+    id: "flexrank-platform",
+    slug: "flexrank-platform",
+    label: "Zeltrio Proprietary Build",
+    category: "platform",
+    categoryLabel: "Custom-Built Platform",
+    client: "FlexRank",
+    niche: "Creator Economy & Real-Time Web App",
+    title: "Real-Time Competitive YouTube Creator Leaderboard & Bidding Platform",
     summary:
-      "An editorial product showcase built for emerging D2C founders who need their homepage and campaign landing pages to feel trustworthy on first visit—without bloated templates.",
+      "Custom full-stack web platform engineered in-house by Zeltrio—featuring live WebSocket leaderboard telemetry (<120ms broadcast sync), YouTube Data API v3 channel indexing, Google OAuth creator claiming with 50% revenue share, and dual USD/INR Flex Credits pricing.",
     challenge:
-      "Off-the-shelf themes frequently stall on 3G/4G phones under oversized scripts and popups, burning ad spend before buyers ever read product proof.",
+      "Building a transparent, real-time creator ranking arena required sub-second state synchronization across 15 category verticals, cryptographic verification badges, automated YouTube channel ingestion, and multi-currency pricing clarity.",
     solution:
-      "We pair lightweight custom React sections with crisp product comparison layouts, dedicated Instagram/ad campaign landing pages, and clean analytics instrumentation from day one.",
+      "Architected an end-to-end Next.js & TypeScript platform integrating real-time WebSocket telemetry, YouTube Data API v3 search & indexing, Google OAuth verification for creators, interactive 3D holographic collector badges with SVG embeds, and a dynamic USD/INR credit economy.",
     deliverables: [
-      "Custom editorial product showcase & FAQ flow",
-      "Dedicated paid-social & Instagram campaign pages",
-      "Zero third-party popup script bloat",
-      "Event tracking ready for conversion measurement",
+      "Full-stack custom platform with <120ms real-time WebSocket sync",
+      "YouTube Data API v3 channel search & instant vertical indexing",
+      "Google OAuth creator verification & 50% revenue-share dashboard",
+      "15 category arenas & interactive flippable 3D collector badge system",
     ],
     measuredSpecs: [
-      { metric: "Layout Stability Target", value: "< 0.05 CLS (Lab)" },
-      { metric: "Above-Fold Clarity", value: "Offer + Proof in 5s" },
-      { metric: "Campaign Readiness", value: "UTM & Meta Friendly" },
-      { metric: "Device Parity", value: "360px Mobile First" },
+      { metric: "Broadcast Sync", value: "< 120ms Telemetry" },
+      { metric: "Category Arenas", value: "15 Verticals" },
+      { metric: "Creator Split", value: "50% Rev Share" },
+      { metric: "Architecture", value: "Custom Full-Stack" },
     ],
-    stack: ["Next.js", "React 19", "Next/Image", "Vercel Analytics"],
-    imagePath: "/images/service-digital-marketing.jpg",
+    stack: ["Next.js", "TypeScript", "WebSockets", "YouTube API v3", "Google OAuth"],
+    imagePath: "/images/project-flexrank.png",
     imageAlt:
-      "Reference digital storefront and campaign landing page structure for founder-led brands",
-    disclaimer:
-      "Concept reference build illustrating storefront architecture and campaign landing hygiene — not a past client endorsement.",
-  },
-  {
-    id: "creator-launch-platform",
-    slug: "creator-launch-platform",
-    label: "Sample Project · Reference Build",
-    niche: "Founder & Creator Brands",
-    title: "One-Go Creator Media Kit, Brand Deal Desk & Content Hub",
-    summary:
-      "Designed for creators starting an influencer journey with Zeltrio in one go: one fast personal site replacing fragmented link-in-bio pages, paired with brand-inquiry automation.",
-    challenge:
-      "New creators juggle scattered link tools, unorganized DMs, and PDFs that brands never open—missing sponsorship replies and looking amateur compared to established talent.",
-    solution:
-      "We bundle a custom personal hub, structured audience & niche media card, Instagram/X creative alignment, and an automated sponsorship intake form that qualifies budgets before reaching the creator.",
-    deliverables: [
-      "Custom creator hub & live media-kit overview",
-      "Automated brand sponsorship & collabs intake",
-      "Instagram & X bio/visual identity alignment",
-      "One-go setup across web, content, and routing",
-    ],
-    measuredSpecs: [
-      { metric: "Launch Track", value: "One-Go Unified Setup" },
-      { metric: "Sponsor Filtering", value: "Budget + Brief Form" },
-      { metric: "Social Link Hubs", value: "Instagram & X Native" },
-      { metric: "Follow-Up Routing", value: "Automated Auto-Reply" },
-    ],
-    stack: ["Next.js", "Creator Hub UI", "Form Automation", "Social Systems"],
-    imagePath: "/images/service-business-automation.jpg",
-    imageAlt:
-      "Reference creator launch platform combining personal website, media kit, and automated sponsor intake",
-    disclaimer:
-      "Concept reference build illustrating Zeltrio's one-go creator launch package — sample specs only.",
+      "FlexRank custom-built real-time YouTube creator leaderboard platform built by Zeltrio Digital Services",
+    liveUrl: "https://flexrank-two.vercel.app/",
+    browserHost: "flexrank-two.vercel.app",
   },
 ];
 
+// Keep alias export if any external route references sampleProjectsData
+export const sampleProjectsData = realClientProjects;

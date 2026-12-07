@@ -1,42 +1,55 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildCaseStudiesSchema,
+  buildFaqSchema,
+  homeAgencyFaqs,
+} from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroSection } from "@/components/home/HeroSection";
+import { EnterprisePhotoScroll } from "@/components/home/EnterprisePhotoScroll";
 import { ExecutiveOverviewSection } from "@/components/home/ExecutiveOverviewSection";
 import { ServicesGridSection } from "@/components/home/ServicesGridSection";
 import { SampleProjectsSection } from "@/components/home/SampleProjectsSection";
 import { StandardsSection } from "@/components/home/StandardsSection";
 import { MethodologySection } from "@/components/home/MethodologySection";
+import { AgencyFaqSection } from "@/components/home/AgencyFaqSection";
 import { CallToActionSection } from "@/components/home/CallToActionSection";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Zeltrio Digital Services | Custom Websites, SEO & Business Automation",
+  title:
+    "Zeltrio Digital Services | Top Web Development, SEO & CRM Automation Agency",
   description:
-    "Production-grade Next.js web applications, targeted SEO search architecture, and business process automation for growing service firms and commercial businesses. 100% client code ownership.",
+    "Recognized among top engineering-first web development and digital agencies. Custom Next.js websites, technical SEO, brand design, and CRM automation built with 100% client code ownership.",
   path: "/",
+  imagePath: "/images/it-hd/it-coding-laptop.jpg",
   keywords: [
+    "top agencies",
+    "top digital agencies",
+    "top web development agencies",
+    "top SEO agencies",
+    "top CRM automation agency",
     "Zeltrio",
-    "Zeltrio Digital",
     "Zeltrio Digital Services",
-    "zeltriodigital.online",
-    "website development agency",
     "Next.js web development",
-    "SEO services",
-    "technical SEO",
-    "business automation",
-    "lead routing automation",
-    "WhatsApp business automation",
+    "VR Fresh Creamery website",
+    "FlexRank platform",
   ],
 });
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={buildCaseStudiesSchema()} />
+      <JsonLd data={buildFaqSchema(homeAgencyFaqs)} />
       <HeroSection />
+      <EnterprisePhotoScroll />
       <ExecutiveOverviewSection />
       <ServicesGridSection />
       <SampleProjectsSection />
       <StandardsSection />
       <MethodologySection />
+      <AgencyFaqSection />
       <CallToActionSection />
     </>
   );

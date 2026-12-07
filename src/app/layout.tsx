@@ -8,6 +8,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageTransitionShell } from "@/components/ui/PageTransitionShell";
+import { ScrollProgressBar } from "@/components/ui/InteractiveMotion";
+import { InteractiveCursor } from "@/components/ui/InteractiveCursor";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -160,6 +162,8 @@ export default function RootLayout({
         </noscript>
         <JsonLd data={buildOrganizationSchema()} />
         <JsonLd data={buildWebsiteSchema()} />
+        <ScrollProgressBar />
+        <InteractiveCursor />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-[#102A43] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

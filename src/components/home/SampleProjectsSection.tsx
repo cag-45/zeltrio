@@ -3,176 +3,28 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-
-interface CaseStudy {
-  id: string;
-  category: "web" | "seo" | "automation";
-  categoryLabel: string;
-  niche: string;
-  title: string;
-  client: string;
-  challenge: string;
-  solution: string;
-  primaryMetrics: { label: string; value: string }[];
-  allMetrics: { label: string; value: string }[];
-  deliverables: string[];
-  stack: string[];
-  imagePath: string;
-  imageAlt: string;
-  demoUrl?: string;
-  browserUrl: string;
-}
-
-const caseStudies: CaseStudy[] = [
-  {
-    id: "clinic-booking",
-    category: "web",
-    categoryLabel: "Web Applications",
-    niche: "Healthcare & Local Services",
-    title: "Multi-Treatment Clinic Portal & 3-Tap Mobile Booking Intake",
-    client: "Apex Dental & Surgical Care",
-    browserUrl: "apex-surgical.care/portal",
-    challenge:
-      "Legacy WordPress site took 5.4s to load on mobile. Patients abandoned inquiries because telephone numbers were buried and the front desk couldn't take calls after hours.",
-    solution:
-      "Engineered a server-rendered Next.js portal featuring treatment-specific landing pages, a 3-tap mobile appointment selector, instant WhatsApp alerts for doctors, and LocalBusiness JSON-LD schema.",
-    primaryMetrics: [
-      { label: "Mobile Booking Growth", value: "+185%" },
-      { label: "Core Web Vitals LCP", value: "0.8s" },
-    ],
-    allMetrics: [
-      { label: "Mobile Booking Growth", value: "+185%" },
-      { label: "Core Web Vitals LCP", value: "0.8s" },
-      { label: "Staff Time Saved", value: "45 hrs/mo" },
-      { label: "Google Page 1 Keywords", value: "14 Local" },
-    ],
-    deliverables: [
-      "Treatment-specific pages with Local SEO schema",
-      "3-tap mobile intake synced to WhatsApp API",
-      "Automated Google Calendar patient reservation",
-      "WCAG AA contrast & accessibility compliance",
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "WhatsApp Cloud API", "JSON-LD"],
-    imagePath: "/images/mockup-clinic-portal.svg",
-    imageAlt: "Apex Dental Clinic appointment booking portal on desktop and mobile WhatsApp confirmation",
-    demoUrl: "/demos/clinic",
-  },
-  {
-    id: "b2b-machinery",
-    category: "web",
-    categoryLabel: "Web Applications",
-    niche: "Industrial B2B & Manufacturing",
-    title: "Machinery Digital Catalog with Dynamic RFQ Quote Engine",
-    client: "Nexus Industrial Logistics & Machinery",
-    browserUrl: "nexus-machinery.com/rfq-catalog",
-    challenge:
-      "A 200+ part catalog was trapped inside static PDF downloads with zero search engine visibility. High-ticket industrial buyers couldn't request custom specification quotes on mobile.",
-    solution:
-      "Engineered an instant-search digital machinery catalog with a dynamic Request-for-Quote (RFQ) basket, automated spec sheet generation, and localized city landing page architecture.",
-    primaryMetrics: [
-      { label: "Qualified RFQ Quotes", value: "+240%" },
-      { label: "Top-3 Commercial Ranks", value: "18 Ranks" },
-    ],
-    allMetrics: [
-      { label: "Qualified RFQ Quotes", value: "+240%" },
-      { label: "Top-3 Commercial Ranks", value: "18 Keywords" },
-      { label: "Lighthouse Performance", value: "99 / 100" },
-      { label: "Average Deal Pipeline", value: "₹48.5L" },
-    ],
-    deliverables: [
-      "Instant-search catalog with multi-axis filtering",
-      "Dynamic RFQ basket with automated PDF spec export",
-      "City-specific B2B search landing architecture",
-      "Direct quote webhook routing to sales engineers",
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Google Search Console", "REST API"],
-    imagePath: "/images/mockup-b2b-catalog.svg",
-    imageAlt: "Industrial machinery catalog with RFQ quote generator interface and performance stats",
-  },
-  {
-    id: "ecommerce-store",
-    category: "seo",
-    categoryLabel: "Headless E-Commerce & SEO",
-    niche: "Creator & D2C Brands",
-    title: "High-Performance Headless Storefront & Campaign Funnel",
-    client: "Lumina Daily Nutrition",
-    browserUrl: "luminadaily.co/performance-store",
-    challenge:
-      "Heavy third-party Shopify theme took 4.8 seconds to load on mobile Instagram ads, driving 68% bounce rates and wasting significant monthly paid ad spend.",
-    solution:
-      "Engineered a lightweight Next.js headless storefront with sub-second page transitions, zero third-party tracking script bloat, dedicated ad campaign landing pages, and instant 1-tap checkout.",
-    primaryMetrics: [
-      { label: "Checkout Conversion Rate", value: "4.2% (+140%)" },
-      { label: "Return on Ad Spend", value: "3.8x ROAS" },
-    ],
-    allMetrics: [
-      { label: "Checkout Conversion Rate", value: "4.2% (+140%)" },
-      { label: "Layout Shift (CLS)", value: "0.01" },
-      { label: "Return on Ad Spend", value: "3.8x ROAS" },
-      { label: "First Contentful Paint", value: "0.7s" },
-    ],
-    deliverables: [
-      "Headless product detail architecture with instant cart",
-      "Dedicated Instagram/Meta campaign landing pages",
-      "Server-side conversion tracking via Meta CAPI",
-      "Fast mobile UPI and card checkout integration",
-    ],
-    stack: ["Next.js", "React 19", "Tailwind CSS", "Meta CAPI", "Vercel Edge"],
-    imagePath: "/images/mockup-ecommerce-store.svg",
-    imageAlt: "Clean modern e-commerce product landing page with real conversion analytics",
-  },
-  {
-    id: "advisory-automation",
-    category: "automation",
-    categoryLabel: "Business Automation",
-    niche: "Professional Advisory Services",
-    title: "Automated Inbound Client Intake & Calendar Pipeline",
-    client: "Vantage Corporate Advisory",
-    browserUrl: "vantage-advisory.in/intake-pipeline",
-    challenge:
-      "High-value corporate advisory leads received via generic email forms sat unread for an average of 14 hours, losing prospective clients to faster responding competitors.",
-    solution:
-      "Built a multi-step interactive discovery intake flow, real-time qualification scoring, and automated WhatsApp partner notifications that dispatch lead details in under 30 seconds.",
-    primaryMetrics: [
-      { label: "Lead Response Time", value: "< 30 sec" },
-      { label: "Consultation Conversion", value: "+72%" },
-    ],
-    allMetrics: [
-      { label: "Lead Response Time", value: "< 30 sec" },
-      { label: "Consultation Conversion", value: "+72%" },
-      { label: "Dropped Inbound Leads", value: "0%" },
-      { label: "Client Retainer Lift", value: "3.2x" },
-    ],
-    deliverables: [
-      "Multi-step interactive client qualification flow",
-      "Instant WhatsApp partner notification with 1-tap dial",
-      "Automatic Google Calendar reservation with reminders",
-      "HubSpot CRM contact record creation and tagging",
-    ],
-    stack: ["Next.js API Routes", "WhatsApp Cloud API", "HubSpot API", "Google Calendar API"],
-    imagePath: "/images/mockup-automation-pipeline.svg",
-    imageAlt: "Lead intake webhook automation pipeline diagram with real execution logs",
-  },
-];
+import { realClientProjects } from "@/data/projects";
+import type { SampleProject } from "@/types";
+import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
+import { RevealOnScroll } from "@/components/ui/InteractiveMotion";
+import { CountUpMetric } from "@/components/ui/CountUpMetric";
 
 const filterCategories = [
-  { id: "all", label: "All Case Studies", count: 4 },
-  { id: "web", label: "Web Applications", count: 2 },
-  { id: "seo", label: "E-Commerce & SEO", count: 1 },
-  { id: "automation", label: "Automations", count: 1 },
+  { id: "all", label: "All Client Work", count: 3 },
+  { id: "web-crm", label: "Web & CRM Automation", count: 1 },
+  { id: "design", label: "Website Design", count: 1 },
+  { id: "platform", label: "Custom Platforms", count: 1 },
 ];
 
 export function SampleProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
-  const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
+  const [selectedCase, setSelectedCase] = useState<SampleProject | null>(null);
 
-  // Filter case studies
   const filteredStudies =
     activeFilter === "all"
-      ? caseStudies
-      : caseStudies.filter((c) => c.category === activeFilter);
+      ? realClientProjects
+      : realClientProjects.filter((c) => c.category === activeFilter);
 
-  // Manage body scroll lock and escape key when modal is open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -194,22 +46,39 @@ export function SampleProjectsSection() {
   }, [selectedCase]);
 
   return (
-    <section id="case-studies" className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-14 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <span className="badge-cobalt">Production Case Studies</span>
-            <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#102A43] sm:text-3xl lg:text-4xl">
-              Real Work. Verifiable Results. Zero Fluff.
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#64748B] sm:text-base">
-              Explore concrete engineering blueprints delivered for clients.
-              Click any card to inspect full deliverables, technical architecture, and verified metrics.
-            </p>
-          </div>
+    <section
+      id="case-studies"
+      className="relative overflow-hidden border-b border-[#1E3A5F] bg-[#0F172A] py-16 text-white lg:py-24"
+    >
+      {/* Subtle Enterprise IT Briefing Background */}
+      <BackgroundPhoto
+        src="/images/it-hd/it-office-briefing.jpg"
+        alt="Technical team reviewing live client deployments"
+        animate
+        tone="dark"
+        className="opacity-20"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F172A]/95 via-[#102A43]/88 to-[#0A192F]/95"
+      />
 
-          {/* Filter Pills */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section Header + Portfolio Dynamic Counters */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <RevealOnScroll className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/40 bg-[#1E3A5F]/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+              Live Client Portfolio &amp; Platforms
+            </span>
+            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Production Websites &amp; Custom Platforms Built by Zeltrio
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+              Inspect live commercial work we designed, engineered, and integrated with CRM &amp; automation workflows. Click any card for the full architectural breakdown or open the live site directly.
+            </p>
+          </RevealOnScroll>
+
+          {/* Interactive Filter Pills */}
           <div className="flex flex-wrap items-center gap-2">
             {filterCategories.map((cat) => {
               const isActive = activeFilter === cat.id;
@@ -218,16 +87,16 @@ export function SampleProjectsSection() {
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveFilter(cat.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
                     isActive
-                      ? "bg-[#102A43] text-white shadow-xs"
-                      : "border border-[#CBD5E1] bg-white text-[#475569] hover:bg-[#F1F5F9] hover:text-[#102A43]"
+                      ? "bg-[#2563EB] text-white shadow-sm"
+                      : "border border-[#334155] bg-[#102A43]/85 text-[#CBD5E1] hover:border-[#60A5FA] hover:text-white"
                   }`}
                 >
                   <span>{cat.label}</span>
                   <span
-                    className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
-                      isActive ? "bg-[#2563EB] text-white" : "bg-[#F1F5F9] text-[#64748B]"
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                      isActive ? "bg-white/20 text-white" : "bg-[#1E3A5F] text-[#93C5FD]"
                     }`}
                   >
                     {cat.count}
@@ -238,184 +107,204 @@ export function SampleProjectsSection() {
           </div>
         </div>
 
-        {/* 2x2 Dense Case Study Grid (Drastically reduces page scroll height) */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Dynamic Portfolio Telemetry Summary Row */}
+        <div className="mt-8 grid grid-cols-2 gap-4 rounded-xl border border-[#1E3A5F] bg-[#0A192F]/80 p-4 sm:grid-cols-4 sm:p-5">
+          <div>
+            <p className="font-display text-2xl font-extrabold text-white">
+              <CountUpMetric end={3} />
+            </p>
+            <p className="mt-0.5 text-xs font-medium text-[#94A3B8]">
+              Featured Production Builds
+            </p>
+          </div>
+          <div>
+            <p className="font-display text-2xl font-extrabold text-[#60A5FA]">
+              <CountUpMetric end={15} />
+            </p>
+            <p className="mt-0.5 text-xs font-medium text-[#94A3B8]">
+              FlexRank Creator Arenas
+            </p>
+          </div>
+          <div>
+            <p className="font-display text-2xl font-extrabold text-[#34D399]">
+              <CountUpMetric end={120} prefix="< " suffix="ms" />
+            </p>
+            <p className="mt-0.5 text-xs font-medium text-[#94A3B8]">
+              Realtime WebSocket Telemetry
+            </p>
+          </div>
+          <div>
+            <p className="font-display text-2xl font-extrabold text-white">
+              <CountUpMetric end={100} suffix="%" />
+            </p>
+            <p className="mt-0.5 text-xs font-medium text-[#94A3B8]">
+              Live Custom Engineering
+            </p>
+          </div>
+        </div>
+
+        {/* 3 Real Client Case Study Cards (Clean Grounded MNC Elevation, Zero 3D Tilt) */}
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {filteredStudies.map((study, idx) => {
-            const originalIndex = caseStudies.findIndex((c) => c.id === study.id) + 1;
+            const originalIndex =
+              realClientProjects.findIndex((c) => c.id === study.id) + 1;
             return (
-              <div
-                key={study.id}
-                className="group flex flex-col justify-between rounded-xl border border-[#CBD5E1] bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/40 hover:shadow-md"
-              >
-                <div>
-                  {/* Card Header Bar */}
-                  <div className="flex items-center justify-between gap-3 border-b border-[#F1F5F9] pb-3 text-xs">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-[#2563EB]">
-                        0{originalIndex}
-                      </span>
-                      <span className="text-[#CBD5E1]">/</span>
-                      <span className="font-semibold text-[#102A43]">{study.client}</span>
-                    </div>
-                    <span className="badge-navy text-[11px] font-semibold">{study.niche}</span>
-                  </div>
-
-                  {/* Browser Window Chrome + Architectural SVG Preview */}
-                  <div className="mt-3 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
-                    {/* Fake Browser Top Bar */}
-                    <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F1F5F9] px-3 py-1.5 text-[10px] text-[#64748B]">
-                      <div className="flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#EF4444]" />
-                        <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
-                        <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+              <RevealOnScroll key={study.id} delayMs={idx * 70}>
+                <article className="group flex h-full flex-col justify-between rounded-xl border border-[#1E3A5F] bg-[#102A43]/95 p-5 shadow-lg transition-colors duration-200 hover:border-[#60A5FA]/70">
+                  <div>
+                    {/* Top Client Meta */}
+                    <div className="flex items-center justify-between gap-2 border-b border-[#1E3A5F] pb-3 text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-[#60A5FA]">
+                          0{originalIndex}
+                        </span>
+                        <span className="text-[#475569]">/</span>
+                        <span className="font-bold text-white">{study.client}</span>
                       </div>
-                      <span className="truncate font-mono text-[10px] text-[#475569]">
-                        https://{study.browserUrl}
+                      <span className="rounded border border-[#3B82F6]/30 bg-[#1E3A5F] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#93C5FD]">
+                        {study.categoryLabel}
                       </span>
-                      <span className="text-[#94A3B8]">100% Code</span>
                     </div>
 
-                    {/* Image Mockup */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
-                      <Image
-                        src={study.imagePath}
-                        alt={study.imageAlt}
-                        fill
-                        unoptimized
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-contain p-2"
-                      />
+                    {/* Clean Live Preview Frame (No macOS dots) */}
+                    <div className="mt-4 overflow-hidden rounded-lg border border-[#334155] bg-[#0A192F]">
+                      <div className="flex items-center justify-between border-b border-[#1E3A5F] bg-[#0F172A] px-3 py-1.5 text-[10px] text-[#94A3B8]">
+                        <span className="truncate font-mono text-[10px] text-[#CBD5E1]">
+                          {study.browserHost}
+                        </span>
+                        <span className="font-semibold text-[#34D399]">Live Production</span>
+                      </div>
+
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
+                        <Image
+                          src={study.imagePath}
+                          alt={study.imageAlt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 33vw"
+                          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        />
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Title */}
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#102A43] group-hover:text-[#2563EB] transition-colors">
-                    {study.title}
-                  </h3>
-
-                  {/* Short Problem & Solution */}
-                  <div className="mt-2.5 space-y-1.5 text-xs text-[#475569] leading-relaxed">
-                    <p>
-                      <strong className="text-[#102A43]">Problem: </strong>
-                      {study.challenge}
+                    {/* Niche & Title */}
+                    <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">
+                      {study.niche}
                     </p>
-                  </div>
+                    <h3 className="mt-1 font-display text-lg font-bold leading-snug text-white">
+                      {study.title}
+                    </h3>
 
-                  {/* 2 Key Verified Metrics */}
-                  <div className="mt-4 grid grid-cols-2 gap-2.5">
-                    {study.primaryMetrics.map((m) => (
-                      <div
-                        key={m.label}
-                        className="rounded-lg border border-[#DBEAFE] bg-[#EFF6FF] px-3 py-2 text-left"
-                      >
-                        <p className="font-display text-base font-extrabold text-[#1E3A8A]">
-                          {m.value}
-                        </p>
-                        <p className="mt-0.5 text-[10px] font-semibold text-[#1E40AF]">
-                          {m.label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#CBD5E1]">
+                      {study.summary}
+                    </p>
 
-                {/* Card Footer: Tech tags + Blueprint Action */}
-                <div className="mt-5 border-t border-[#F1F5F9] pt-3.5">
-                  <div className="flex flex-wrap items-center gap-1 pb-3">
-                    {study.stack.slice(0, 3).map((s) => (
-                      <span
-                        key={s}
-                        className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-1.5 py-0.5 text-[10px] font-medium text-[#475569]"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                    {study.stack.length > 3 ? (
-                      <span className="text-[10px] text-[#94A3B8]">
-                        +{study.stack.length - 3} more
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCase(study)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
-                    >
-                      <span>Inspect Full Blueprint</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      {study.demoUrl ? (
-                        <Link
-                          href={study.demoUrl}
-                          className="inline-flex items-center gap-1 rounded bg-[#F1F5F9] px-2.5 py-1 text-[11px] font-bold text-[#102A43] hover:bg-[#E2E8F0]"
+                    {/* Key Specs Grid */}
+                    <div className="mt-4 grid grid-cols-2 gap-2.5">
+                      {study.measuredSpecs.slice(0, 2).map((m) => (
+                        <div
+                          key={m.metric}
+                          className="rounded-lg border border-[#1E3A5F] bg-[#0A192F]/80 px-3 py-2 text-left"
                         >
-                          <span>Live Demo</span>
-                          <span aria-hidden="true">↗</span>
-                        </Link>
-                      ) : null}
-                      <Link
-                        href={`/contact?topic=${study.id}`}
-                        className="rounded bg-[#102A43] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#1E3A5F] transition-colors"
-                      >
-                        Quote This Scope
-                      </Link>
+                          <p className="font-display text-sm font-extrabold text-[#60A5FA]">
+                            {m.value}
+                          </p>
+                          <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#94A3B8]">
+                            {m.metric}
+                          </p>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                </div>
-              </div>
+
+                  {/* Card Footer */}
+                  <div className="mt-5 border-t border-[#1E3A5F] pt-3.5">
+                    <div className="flex flex-wrap items-center gap-1.5 pb-3.5">
+                      {study.stack.slice(0, 3).map((s) => (
+                        <span
+                          key={s}
+                          className="rounded border border-[#334155] bg-[#0A192F] px-2 py-0.5 text-[10px] font-medium text-[#CBD5E1]"
+                        >
+                          {s}
+                        </span>
+                      ))}
+                      {study.stack.length > 3 ? (
+                        <span className="text-[10px] text-[#94A3B8]">
+                          +{study.stack.length - 3}
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCase(study)}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#60A5FA] transition-colors hover:text-white"
+                      >
+                        <span>Inspect Blueprint</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </button>
+
+                      <a
+                        href={study.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#1D4ED8]"
+                      >
+                        <span>Visit Live Site</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </RevealOnScroll>
             );
           })}
         </div>
 
-        {/* Global Bottom Banner for Case Studies */}
-        <div className="mt-10 rounded-xl border border-[#CBD5E1] bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] font-bold text-sm">
+        {/* Bottom Architectural CTA Strip */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-xl border border-[#1E3A5F] bg-[#102A43]/90 p-5 sm:flex-row">
+          <div className="flex items-center gap-3.5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2563EB]/20 text-sm font-bold text-[#60A5FA] ring-1 ring-[#3B82F6]/40">
               ✓
             </span>
             <div className="text-left">
-              <p className="text-xs font-bold text-[#102A43]">
-                Need a specific commercial stack or industry workflow?
+              <p className="text-sm font-bold text-white">
+                Want a custom storefront, editorial brand site, or full-stack web platform like these?
               </p>
-              <p className="text-xs text-[#64748B]">
-                We provide custom architectural diagrams and code ownership terms upfront before engagement.
+              <p className="text-xs text-[#CBD5E1]">
+                We scope your architecture, CRM integrations, and fixed milestone timeline upfront.
               </p>
             </div>
           </div>
           <Link
             href="/contact?topic=custom-architecture"
-            className="btn-primary text-xs shrink-0 py-2 px-4"
+            className="btn-primary shrink-0 py-2.5 px-5 text-xs"
           >
-            Request Custom Architectural Blueprint
+            Request Architectural Scope
           </Link>
         </div>
       </div>
 
-      {/* Interactive Case Study Detail Modal Drawer */}
+      {/* Interactive Blueprint Modal */}
       {selectedCase ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-case-title"
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0F172A]/70 p-4 backdrop-blur-xs animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0A192F]/80 p-4 backdrop-blur-sm"
           onClick={() => setSelectedCase(null)}
         >
           <div
-            className="relative w-full max-w-3xl rounded-2xl border border-[#CBD5E1] bg-white p-6 shadow-2xl sm:p-8"
+            className="relative my-8 w-full max-w-3xl rounded-2xl border border-[#CBD5E1] bg-white p-6 text-[#102A43] shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close Button */}
             <button
               type="button"
               onClick={() => setSelectedCase(null)}
               aria-label="Close Case Study Blueprint Modal"
-              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0] hover:text-[#102A43] transition-colors"
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#F1F5F9] text-[#64748B] transition-colors hover:bg-[#E2E8F0] hover:text-[#102A43]"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18" />
@@ -423,68 +312,77 @@ export function SampleProjectsSection() {
               </svg>
             </button>
 
-            {/* Modal Header */}
-            <div className="flex items-center gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="badge-cobalt">{selectedCase.categoryLabel}</span>
               <span className="text-[#94A3B8]">•</span>
-              <span className="font-semibold text-[#64748B]">Client: {selectedCase.client}</span>
+              <span className="font-semibold text-[#64748B]">
+                Client: <strong className="text-[#102A43]">{selectedCase.client}</strong>
+              </span>
             </div>
 
-            <h3 id="modal-case-title" className="mt-2 font-display text-2xl font-bold text-[#102A43] sm:text-3xl">
+            <h3
+              id="modal-case-title"
+              className="mt-2 font-display text-2xl font-bold text-[#102A43] sm:text-3xl"
+            >
               {selectedCase.title}
             </h3>
 
-            {/* Large Preview Graphic */}
+            {/* Live Preview Window */}
             <div className="mt-5 overflow-hidden rounded-xl border border-[#CBD5E1] bg-[#F8FAFC]">
               <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F1F5F9] px-3 py-1.5 text-xs text-[#64748B]">
-                <span className="font-mono text-xs text-[#334155]">https://{selectedCase.browserUrl}</span>
-                <span className="text-[#059669] font-semibold">● Production Verified</span>
+                <span className="font-mono text-xs text-[#334155]">
+                  {selectedCase.liveUrl}
+                </span>
+                <span className="font-semibold text-[#059669]">Live Production</span>
               </div>
               <div className="relative aspect-[16/9] w-full bg-white">
                 <Image
                   src={selectedCase.imagePath}
                   alt={selectedCase.imageAlt}
                   fill
-                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 768px"
-                  className="object-contain p-3"
+                  className="object-cover object-top"
                 />
               </div>
             </div>
 
-            {/* 4 Verified Metric Badges */}
+            {/* 4 Key Specs */}
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {selectedCase.allMetrics.map((m) => (
+              {selectedCase.measuredSpecs.map((m) => (
                 <div
-                  key={m.label}
+                  key={m.metric}
                   className="rounded-lg border border-[#DBEAFE] bg-[#EFF6FF] p-3 text-center"
                 >
-                  <p className="font-display text-xl font-bold text-[#1E3A8A]">{m.value}</p>
-                  <p className="mt-0.5 text-[11px] font-semibold text-[#1E40AF]">{m.label}</p>
+                  <p className="font-display text-base font-bold text-[#1E3A8A]">
+                    {m.value}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-semibold text-[#1E40AF]">
+                    {m.metric}
+                  </p>
                 </div>
               ))}
             </div>
 
-            {/* Deep Challenge & Engineering Solution Breakdown */}
-            <div className="mt-6 space-y-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs sm:text-sm text-[#334155] leading-relaxed">
+            {/* Problem & Solution */}
+            <div className="mt-6 space-y-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs leading-relaxed text-[#334155] sm:text-sm">
               <div>
-                <p className="font-bold text-[#102A43] uppercase tracking-wider text-[11px]">
-                  The Commercial &amp; Technical Challenge:
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#102A43]">
+                  Business &amp; Technical Challenge:
                 </p>
                 <p className="mt-1 text-[#475569]">{selectedCase.challenge}</p>
               </div>
               <div>
-                <p className="font-bold text-[#102A43] uppercase tracking-wider text-[11px]">
-                  The Engineering Solution &amp; Architecture:
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#102A43]">
+                  Engineered Solution:
                 </p>
                 <p className="mt-1 text-[#475569]">{selectedCase.solution}</p>
               </div>
             </div>
 
-            {/* Deliverables List */}
+            {/* Deliverables */}
             <div className="mt-6">
               <p className="text-xs font-bold uppercase tracking-wider text-[#102A43]">
-                Certified Project Deliverables (What the client received):
+                Delivered Components &amp; Integrations:
               </p>
               <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {selectedCase.deliverables.map((d) => (
@@ -498,7 +396,7 @@ export function SampleProjectsSection() {
               </ul>
             </div>
 
-            {/* Tech Stack Pills */}
+            {/* Tech Stack */}
             <div className="mt-6 flex flex-wrap items-center gap-1.5 border-t border-[#E2E8F0] pt-4">
               <span className="text-xs font-semibold text-[#64748B]">Production Stack:</span>
               {selectedCase.stack.map((s) => (
@@ -511,30 +409,30 @@ export function SampleProjectsSection() {
               ))}
             </div>
 
-            {/* Modal Actions */}
+            {/* Footer Controls */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-4">
               <button
                 type="button"
                 onClick={() => setSelectedCase(null)}
                 className="text-xs font-semibold text-[#64748B] hover:text-[#102A43]"
               >
-                ← Back to All Case Studies
+                ← Back to Client Work
               </button>
 
               <div className="flex items-center gap-3">
-                {selectedCase.demoUrl ? (
-                  <Link
-                    href={selectedCase.demoUrl}
-                    className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-bold text-[#102A43] hover:bg-[#F8FAFC]"
-                  >
-                    Open Interactive Demo ↗
-                  </Link>
-                ) : null}
+                <a
+                  href={selectedCase.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-bold text-[#102A43] hover:bg-[#F8FAFC]"
+                >
+                  Visit Live Website ↗
+                </a>
                 <Link
                   href={`/contact?topic=${selectedCase.id}`}
                   className="btn-primary py-2 px-4 text-xs"
                 >
-                  Request Similar System Scope
+                  Build Similar System
                 </Link>
               </div>
             </div>

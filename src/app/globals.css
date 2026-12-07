@@ -188,13 +188,12 @@
   border: 1px solid #E2E8F0;
   border-radius: 0.75rem;
   box-shadow: 0 1px 3px 0 rgba(16, 42, 67, 0.04), 0 1px 2px -1px rgba(16, 42, 67, 0.03);
-  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .enterprise-card:hover {
-  border-color: #CBD5E1;
-  box-shadow: 0 10px 25px -5px rgba(16, 42, 67, 0.07), 0 8px 10px -6px rgba(16, 42, 67, 0.04);
-  transform: translateY(-2px);
+  border-color: #94A3B8;
+  box-shadow: 0 8px 20px -6px rgba(16, 42, 67, 0.08);
 }
 
 .badge-cobalt {
@@ -240,4 +239,91 @@
   text-transform: uppercase;
   padding: 0.25rem 0.625rem;
   border-radius: 9999px;
+}
+
+/* Dignified Enterprise Motion & Background Ken Burns Drift */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floatSubtle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-page-enter {
+  animation: pageEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 46s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.group\/marquee:hover .animate-marquee-slow,
+.group\/marquee:hover .animate-marquee-fast {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-page-enter,
+  .animate-float-subtle,
+  .animate-marquee-slow,
+  .animate-marquee-fast {
+    animation: none !important;
+    transform: none !important;
+  }
 }

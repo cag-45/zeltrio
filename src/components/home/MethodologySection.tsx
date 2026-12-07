@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
+import { RevealOnScroll } from "@/components/ui/InteractiveMotion";
 
 interface ProcessStep {
   step: string;
@@ -70,10 +72,22 @@ const steps: ProcessStep[] = [
 
 export function MethodologySection() {
   return (
-    <section id="architecture" className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="architecture" className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-16 lg:py-24">
+      <BackgroundPhoto
+        src="/images/it-hd/it-collab-desk.jpg"
+        alt="Engineering team executing milestone sprint"
+        animate
+        tone="light"
+        className="opacity-[0.06]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/95 via-white/85 to-white/95"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-3xl">
+        <RevealOnScroll className="max-w-3xl">
           <span className="badge-cobalt">Structured Methodology</span>
           <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#102A43] sm:text-4xl">
             A Predictable, 4-Step Engineering Workflow
@@ -82,15 +96,13 @@ export function MethodologySection() {
             We operate with the discipline of an enterprise engineering department.
             Every project follows a transparent schedule with structured milestone sign-offs.
           </p>
-        </div>
+        </RevealOnScroll>
 
         {/* 4 Steps Timeline Grid */}
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s) => (
-            <div
-              key={s.step}
-              className="flex flex-col justify-between rounded-xl border border-[#CBD5E1] bg-white p-6 shadow-xs"
-            >
+          {steps.map((s, idx) => (
+            <RevealOnScroll key={s.step} delayMs={idx * 70}>
+              <div className="flex h-full flex-col justify-between rounded-xl border border-[#CBD5E1] bg-white p-6 shadow-xs transition-colors duration-200 hover:border-[#2563EB]/60">
               <div>
                 <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                   <span className="font-display text-xl font-extrabold text-[#2563EB]">
@@ -130,7 +142,8 @@ export function MethodologySection() {
                   {s.output}
                 </p>
               </div>
-            </div>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
 

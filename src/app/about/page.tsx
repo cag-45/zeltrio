@@ -4,6 +4,7 @@ import { companyPrinciples, companyStory } from "@/data/company";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CallToActionSection } from "@/components/home/CallToActionSection";
 
@@ -32,8 +33,20 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbSchema} />
 
       {/* Hero Section */}
-      <section className="border-b border-[#E2E8F0] bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-14 sm:py-20">
+        <BackgroundPhoto
+          src="/images/it-hd/it-collab-desk.jpg"
+          alt="Zeltrio engineering collaboration"
+          priority
+          animate
+          tone="light"
+          className="opacity-[0.07]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/90 via-white/80 to-white/95"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="badge-cobalt">Enterprise Agency Partner</span>

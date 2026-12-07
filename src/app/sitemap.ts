@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
 import { servicesData } from "@/data/services";
+import { realClientProjects } from "@/data/projects";
 import { buildAbsoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,8 +13,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
       images: [
-        buildAbsoluteUrl(siteConfig.logoPath),
-        buildAbsoluteUrl(siteConfig.heroBackgroundPath),
+        buildAbsoluteUrl("/images/zeltrio-logo.jpg"),
+        buildAbsoluteUrl("/images/it-hd/it-coding-laptop.jpg"),
+        buildAbsoluteUrl("/images/it-hd/it-engineering-duo.jpg"),
+        buildAbsoluteUrl("/images/it-hd/it-team-meeting.jpg"),
+        buildAbsoluteUrl("/images/it-hd/it-collab-desk.jpg"),
+        buildAbsoluteUrl("/images/it-hd/it-strategy-room.jpg"),
+        buildAbsoluteUrl("/images/it-hd/it-office-briefing.jpg"),
+        buildAbsoluteUrl("/images/it-hd/it-executive-review.jpg"),
+        ...realClientProjects.map((project) =>
+          buildAbsoluteUrl(project.imagePath)
+        ),
       ],
     },
     {
@@ -31,12 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.85,
+      images: [buildAbsoluteUrl("/images/it-hd/it-office-briefing.jpg")],
     },
     {
       url: buildAbsoluteUrl("/about"),
       lastModified,
       changeFrequency: "monthly",
       priority: 0.85,
+      images: [buildAbsoluteUrl("/images/it-hd/it-collab-desk.jpg")],
     },
     {
       url: buildAbsoluteUrl("/contact"),
@@ -48,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: buildAbsoluteUrl("/demos/clinic"),
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.75,
     },
     {
       url: buildAbsoluteUrl("/privacy-policy"),
@@ -74,4 +85,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...corePages, ...servicePages];
 }
-

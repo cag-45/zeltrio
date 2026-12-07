@@ -72,6 +72,9 @@ export interface SampleProject {
   id: string;
   slug: string;
   label: string;
+  category: "web-crm" | "design" | "platform";
+  categoryLabel: string;
+  client: string;
   niche: string;
   title: string;
   summary: string;
@@ -82,7 +85,9 @@ export interface SampleProject {
   stack: string[];
   imagePath: string;
   imageAlt: string;
-  disclaimer: string;
+  liveUrl: string;
+  browserHost: string;
+  disclaimer?: string;
   demoUrl?: string;
 }
 

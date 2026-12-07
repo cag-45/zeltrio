@@ -69,27 +69,42 @@ export function Footer() {
           {/* Case Studies Column */}
           <div>
             <p className="font-display text-sm font-bold tracking-wider uppercase text-white">
-              Case Studies
+              Client Portfolio
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-[#94A3B8]">
               <li>
-                <Link href="/#case-studies" className="hover:text-white transition-colors">
-                  Apex Healthcare Portal
-                </Link>
+                <a
+                  href="https://www.vrfreshcreamery.co.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  VR Fresh Creamery (Web &amp; CRM)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://silverspecialitycoffee.lovable.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  SILVER Specialty Coffee (Design)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://flexrank-two.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  FlexRank Platform (Custom Build)
+                </a>
               </li>
               <li>
                 <Link href="/#case-studies" className="hover:text-white transition-colors">
-                  Nexus Industrial B2B RFQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/#case-studies" className="hover:text-white transition-colors">
-                  Lumina D2C Storefront
-                </Link>
-              </li>
-              <li>
-                <Link href="/#case-studies" className="hover:text-white transition-colors">
-                  Vantage Advisory Pipeline
+                  All Production Case Studies
                 </Link>
               </li>
             </ul>

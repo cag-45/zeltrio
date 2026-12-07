@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
+import { RevealOnScroll } from "@/components/ui/InteractiveMotion";
 
 interface ScopePackage {
   id: string;
@@ -115,10 +117,22 @@ const enterpriseStandards = [
 
 export function StandardsSection() {
   return (
-    <section id="pricing-scope" className="border-b border-[#E2E8F0] bg-white py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="pricing-scope" className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-24">
+      <BackgroundPhoto
+        src="/images/it-hd/it-strategy-room.jpg"
+        alt="Enterprise partnership briefing"
+        animate
+        tone="light"
+        className="opacity-[0.06]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/95 via-[#F8FAFC]/85 to-[#F8FAFC]/95"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl">
+        <RevealOnScroll className="max-w-3xl">
           <span className="badge-cobalt">Transparent Scopes &amp; Investment</span>
           <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#102A43] sm:text-4xl">
             Picture What You Are Actually Paying For
@@ -127,19 +141,19 @@ export function StandardsSection() {
             Transparent project packages tailored for reliable, long-term commercial return.
             Every engagement includes fixed deliverables, predictable delivery dates, and comprehensive documentation.
           </p>
-        </div>
+        </RevealOnScroll>
 
         {/* 3 Scope Packages */}
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {packages.map((pkg) => (
-            <div
-              key={pkg.id}
-              className={`flex flex-col justify-between rounded-2xl border p-6 transition-all sm:p-8 ${
-                pkg.popular
-                  ? "border-[#2563EB] bg-[#F8FAFC] shadow-lg ring-1 ring-[#2563EB]/20"
-                  : "border-[#CBD5E1] bg-white shadow-sm hover:border-[#94A3B8]"
-              }`}
-            >
+          {packages.map((pkg, idx) => (
+            <RevealOnScroll key={pkg.id} delayMs={idx * 70}>
+              <div
+                className={`flex h-full flex-col justify-between rounded-xl border p-6 transition-colors duration-200 sm:p-8 ${
+                  pkg.popular
+                    ? "border-t-4 border-[#2563EB] bg-white shadow-md"
+                    : "border-[#CBD5E1] bg-white shadow-xs hover:border-[#102A43]/40"
+                }`}
+              >
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
@@ -194,12 +208,13 @@ export function StandardsSection() {
                   {pkg.ctaLabel} →
                 </Link>
               </div>
-            </div>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
 
         {/* Enterprise Standards & Trust Guarantees */}
-        <div className="mt-16 rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] p-8 sm:p-10">
+        <div className="mt-16 rounded-2xl border border-[#CBD5E1] bg-white/95 p-8 shadow-xs backdrop-blur-xs sm:p-10">
           <div className="max-w-2xl">
             <span className="badge-navy">Reliability Guarantees</span>
             <h3 className="mt-3 font-display text-2xl font-bold text-[#102A43]">

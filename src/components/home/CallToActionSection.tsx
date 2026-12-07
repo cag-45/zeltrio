@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
 
 interface CallToActionSectionProps {
   title?: string;
@@ -14,10 +15,21 @@ export function CallToActionSection({
     <section className="relative overflow-hidden border-t border-[#E2E8F0] bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl border border-[#1E3A5F] bg-[#102A43] p-8 text-white shadow-xl sm:p-12 lg:p-16">
-          {/* Subtle background tech accents */}
+          {/* Animated Enterprise IT Background Photo */}
+          <BackgroundPhoto
+            src="/images/it-hd/it-strategy-room.jpg"
+            alt="Enterprise consultation studio"
+            animate
+            tone="dark"
+            className="opacity-25"
+          />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#1E3A5F_1px,transparent_1px),linear-gradient(to_bottom,#1E3A5F_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-30"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A192F]/95 via-[#102A43]/88 to-[#102A43]/80"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#1E3A5F_1px,transparent_1px),linear-gradient(to_bottom,#1E3A5F_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-25"
           />
 
           <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">

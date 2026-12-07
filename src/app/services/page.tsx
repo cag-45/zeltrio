@@ -3,6 +3,7 @@ import { servicesData } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { BackgroundPhoto } from "@/components/brand/BackgroundPhoto";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { ServicesGridSection } from "@/components/home/ServicesGridSection";
 import { CallToActionSection } from "@/components/home/CallToActionSection";
@@ -32,8 +33,20 @@ export default function ServicesPage() {
       <JsonLd data={breadcrumbSchema} />
 
       {/* Hero Header */}
-      <section className="relative border-b border-[#E2E8F0] bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-14 sm:py-20">
+        <BackgroundPhoto
+          src="/images/it-hd/it-coding-laptop.jpg"
+          alt="Zeltrio enterprise engineering capabilities"
+          priority
+          animate
+          tone="light"
+          className="opacity-[0.06]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/92 via-white/84 to-white/95"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <span className="badge-cobalt">Enterprise Capabilities</span>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl">
             Clear Service Architecture. <br />
