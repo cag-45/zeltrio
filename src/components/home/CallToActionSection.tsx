@@ -17,15 +17,15 @@ export function CallToActionSection({
         <div className="relative overflow-hidden rounded-3xl border border-[#1E3A5F] bg-[#102A43] p-8 text-white shadow-xl sm:p-12 lg:p-16">
           {/* Animated Enterprise IT Background Photo */}
           <BackgroundPhoto
-            src="/images/it-hd/it-strategy-room.jpg"
-            alt="Enterprise consultation studio"
+            src="/images/it-infra/infra-server-aisle.jpg"
+            alt="Enterprise data center server hall"
             animate
             tone="dark"
-            className="opacity-25"
+            className="opacity-35"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A192F]/95 via-[#102A43]/88 to-[#102A43]/80"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A192F]/92 via-[#102A43]/82 to-[#102A43]/72"
           />
           <div
             aria-hidden="true"

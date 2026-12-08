@@ -60,6 +60,7 @@
     scroll-padding-top: 5rem;
     background-color: #F8FAFC;
     color: #102A43;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -69,6 +70,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    overscroll-behavior-y: none;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -241,16 +244,28 @@
   border-radius: 9999px;
 }
 
-/* Dignified Enterprise Motion & Background Ken Burns Drift */
+/* Dignified Enterprise Motion & Background Ken Burns Video Drift */
 @keyframes kenBurnsSlow {
   0% {
     transform: scale(1) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+    transform: scale(1.07) translate3d(-1.4%, -0.8%, 0);
   }
   100% {
     transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kenBurnsPanRight {
+  0% {
+    transform: scale(1.06) translate3d(-1.5%, 0, 0);
+  }
+  50% {
+    transform: scale(1.02) translate3d(1.2%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1.5%, 0, 0);
   }
 }
 

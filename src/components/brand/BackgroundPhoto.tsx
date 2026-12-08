@@ -16,7 +16,7 @@ export function BackgroundPhoto({
   src,
   alt,
   priority = false,
-  className = "opacity-20",
+  className = "opacity-35",
   animate = true,
   tone = "dark",
 }: BackgroundPhotoProps) {
@@ -28,8 +28,8 @@ export function BackgroundPhoto({
 
   const toneFilters =
     tone === "dark"
-      ? "brightness-[0.5] contrast-[1.08] saturate-[0.78]"
-      : "brightness-[1.04] contrast-[0.95] saturate-[0.55]";
+      ? "brightness-[0.72] contrast-[1.06] saturate-[0.88]"
+      : "brightness-[1.02] contrast-[0.98] saturate-[0.75]";
 
   return (
     <div
@@ -40,6 +40,7 @@ export function BackgroundPhoto({
         src={src}
         alt={alt}
         fill
+        unoptimized
         priority={priority}
         sizes="100vw"
         onError={() => setFailed(true)}

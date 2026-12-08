@@ -180,6 +180,7 @@ export function SampleProjectsSection() {
                           src={study.imagePath}
                           alt={study.imageAlt}
                           fill
+                          unoptimized
                           sizes="(max-width: 1024px) 100vw, 33vw"
                           className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                         />
@@ -340,6 +341,7 @@ export function SampleProjectsSection() {
                   src={selectedCase.imagePath}
                   alt={selectedCase.imageAlt}
                   fill
+                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 768px"
                   className="object-cover object-top"
                 />

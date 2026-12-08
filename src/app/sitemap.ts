@@ -14,8 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
       images: [
         buildAbsoluteUrl("/images/zeltrio-logo.jpg"),
+        buildAbsoluteUrl("/images/it-infra/infra-datacenter-blue.jpg"),
+        buildAbsoluteUrl("/images/it-infra/infra-server-rack-closeup.jpg"),
+        buildAbsoluteUrl("/images/it-infra/infra-network-core.jpg"),
+        buildAbsoluteUrl("/images/it-infra/infra-server-aisle.jpg"),
+        buildAbsoluteUrl("/images/it-infra/infra-glass-hq.jpg"),
         buildAbsoluteUrl("/images/it-hd/it-coding-laptop.jpg"),
-        buildAbsoluteUrl("/images/it-hd/it-engineering-duo.jpg"),
         buildAbsoluteUrl("/images/it-hd/it-team-meeting.jpg"),
         buildAbsoluteUrl("/images/it-hd/it-collab-desk.jpg"),
         buildAbsoluteUrl("/images/it-hd/it-strategy-room.jpg"),

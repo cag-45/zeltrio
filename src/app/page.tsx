@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Recognized among top engineering-first web development and digital agencies. Custom Next.js websites, technical SEO, brand design, and CRM automation built with 100% client code ownership.",
   path: "/",
-  imagePath: "/images/it-hd/it-coding-laptop.jpg",
+  imagePath: "/images/it-infra/infra-datacenter-blue.jpg",
   keywords: [
     "top agencies",
     "top digital agencies",

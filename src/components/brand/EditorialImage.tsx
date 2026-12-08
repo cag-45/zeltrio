@@ -46,6 +46,7 @@ export function EditorialImage({
             src={src}
             alt={alt}
             fill
+            unoptimized
             priority={priority}
             sizes={sizes}
             onError={() => setFailed(true)}
