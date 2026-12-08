@@ -3,44 +3,32 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-export interface HeroSlide {
+interface HeroSlide {
   src: string;
   alt: string;
-  label: string;
 }
 
-export const HERO_INFRA_SLIDES: HeroSlide[] = [
+const HERO_INFRA_SLIDES: HeroSlide[] = [
   {
     src: "/images/it-infra/infra-datacenter-blue.jpg",
     alt: "High-density enterprise server blades inside a modern cloud data center",
-    label: "Enterprise Cloud & Edge Compute",
   },
   {
     src: "/images/it-infra/infra-server-rack-closeup.jpg",
     alt: "Clean corporate server rack corridor and diagnostic infrastructure",
-    label: "Production Infrastructure & Security",
   },
   {
     src: "/images/it-infra/infra-network-core.jpg",
     alt: "High-speed fiber optic core switch cabling in an enterprise network hub",
-    label: "Low-Latency Network & API Routing",
   },
   {
     src: "/images/it-infra/infra-server-aisle.jpg",
     alt: "Symmetrical enterprise server hall built for scalable web applications",
-    label: "Resilient Multi-Region Deployment",
   },
 ];
 
-interface HeroBackgroundSlideshowProps {
-  activeIndex: number;
-  onSelectSlide: (index: number) => void;
-}
-
-export function HeroBackgroundSlideshow({
-  activeIndex,
-  onSelectSlide,
-}: HeroBackgroundSlideshowProps) {
+export function HeroBackgroundSlideshow() {
+  const [activeIndex, setActiveIndex] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -56,10 +44,10 @@ export function HeroBackgroundSlideshow({
       return;
     }
     const timer = window.setInterval(() => {
-      onSelectSlide((activeIndex + 1) % HERO_INFRA_SLIDES.length);
+      setActiveIndex((prev) => (prev + 1) % HERO_INFRA_SLIDES.length);
     }, 5200);
     return () => window.clearInterval(timer);
-  }, [activeIndex, onSelectSlide, prefersReducedMotion]);
+  }, [prefersReducedMotion]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
@@ -87,7 +75,7 @@ export function HeroBackgroundSlideshow({
         );
       })}
 
-      {/* Editorial Gradient Scrim for sharp MNC contrast on left, crisp 4K visibility on right */}
+      {/* Editorial Gradient Scrim for sharp MNC contrast */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#0A192F]/95 via-[#0A192F]/82 to-[#0A192F]/45" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-transparent to-[#0A192F]/60" />
     </div>

@@ -18,21 +18,18 @@ const infraSlideshow = [
   {
     src: "/images/it-infra/infra-server-rack-closeup.jpg",
     alt: "4K enterprise data center corridor with server racks and mobile engineering console",
-    tag: "4K INFRASTRUCTURE · NODE 01",
     title: "Dedicated Edge & Cloud Architecture",
     detail: "Sub-second global routing engineered for uptime and zero plugin vulnerabilities.",
   },
   {
     src: "/images/it-infra/infra-datacenter-blue.jpg",
     alt: "4K high-density enterprise storage blades illuminated in deep navy and blue",
-    tag: "4K INFRASTRUCTURE · NODE 02",
     title: "High-Throughput API & CRM Pipelines",
     detail: "Real-time webhook execution routing inquiries to WhatsApp and CRMs under 30 seconds.",
   },
   {
     src: "/images/it-infra/infra-network-core.jpg",
     alt: "Ultra-sharp fiber optic patch cables connected to an enterprise switch rack",
-    tag: "4K INFRASTRUCTURE · NODE 03",
     title: "Verified Security & Full Code Ownership",
     detail: "Strict HTTPS, HSTS, TypeScript contracts, and complete client GitHub ownership.",
   },
@@ -137,31 +134,14 @@ export function EnterprisePhotoScroll() {
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A192F]/90 via-[#0A192F]/25 to-transparent"
           />
 
-          <div className="absolute inset-x-4 bottom-4 flex flex-col justify-between gap-3 sm:inset-x-8 sm:bottom-6 sm:flex-row sm:items-end">
+          <div className="absolute inset-x-4 bottom-4 sm:inset-x-8 sm:bottom-6">
             <div className="max-w-xl">
-              <span className="font-mono text-[10px] font-bold tracking-widest uppercase text-[#60A5FA]">
-                {currentSlide.tag}
-              </span>
-              <h2 className="mt-1 font-display text-lg font-bold text-white sm:text-2xl">
+              <h2 className="font-display text-lg font-bold text-white sm:text-2xl">
                 {currentSlide.title}
               </h2>
               <p className="mt-1 text-xs text-[#CBD5E1] sm:text-sm">
                 {currentSlide.detail}
               </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {infraSlideshow.map((item, idx) => (
-                <button
-                  key={item.src}
-                  type="button"
-                  onClick={() => setInfraIndex(idx)}
-                  aria-label={`Select infrastructure slide ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    idx === infraIndex ? "w-7 bg-[#60A5FA]" : "w-2.5 bg-white/35"
-                  }`}
-                />
-              ))}
             </div>
           </div>
         </div>

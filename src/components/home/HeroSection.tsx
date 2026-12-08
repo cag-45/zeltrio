@@ -1,29 +1,14 @@
-"use client";
-
-import { useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { CountUpMetric } from "@/components/ui/CountUpMetric";
-import {
-  HERO_INFRA_SLIDES,
-  HeroBackgroundSlideshow,
-} from "@/components/home/HeroBackgroundSlideshow";
+import { HeroBackgroundSlideshow } from "@/components/home/HeroBackgroundSlideshow";
 
 export function HeroSection() {
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  const handleSelectSlide = useCallback((idx: number) => {
-    setActiveSlide(idx);
-  }, []);
-
   return (
     <section className="relative flex min-h-[580px] items-center overflow-hidden border-b border-[#1E3A5F] bg-[#0A192F] py-16 text-white sm:min-h-[640px] lg:min-h-[700px] lg:py-24">
-      {/* Continuous Full-Bleed 4K IT Infrastructure Video-Style Slideshow */}
-      <HeroBackgroundSlideshow
-        activeIndex={activeSlide}
-        onSelectSlide={handleSelectSlide}
-      />
+      {/* Automatic Continuous 4K IT Infrastructure Slideshow */}
+      <HeroBackgroundSlideshow />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl text-left">
@@ -87,53 +72,31 @@ export function HeroSection() {
             </Link>
           </div>
 
-          {/* Dynamic Count-Up Metrics + Slideshow Progress Controls */}
-          <div className="mt-12 flex flex-col justify-between gap-6 border-t border-white/15 pt-6 sm:flex-row sm:items-end">
-            <div className="grid grid-cols-3 gap-6 sm:gap-10">
-              <div>
-                <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">
-                  <CountUpMetric end={100} suffix="%" />
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-[#CBD5E1]">
-                  Code Ownership
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl font-extrabold text-[#60A5FA] sm:text-3xl">
-                  <CountUpMetric end={1.2} decimals={1} prefix="< " suffix="s" />
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-[#CBD5E1]">
-                  Load Speed SLA
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl font-extrabold text-[#34D399] sm:text-3xl">
-                  <CountUpMetric end={30} prefix="< " suffix="s" />
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-[#CBD5E1]">
-                  CRM Lead Routing
-                </p>
-              </div>
+          {/* Dynamic Count-Up Metrics */}
+          <div className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-6 sm:gap-10">
+            <div>
+              <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+                <CountUpMetric end={100} suffix="%" />
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-[#CBD5E1]">
+                Code Ownership
+              </p>
             </div>
-
-            {/* Clean Slide Controls */}
-            <div className="flex items-center gap-2" role="group" aria-label="Background Slideshow Controls">
-              {HERO_INFRA_SLIDES.map((slide, idx) => {
-                const isActive = idx === activeSlide;
-                return (
-                  <button
-                    key={slide.src}
-                    type="button"
-                    onClick={() => handleSelectSlide(idx)}
-                    aria-label={`Show background slide ${idx + 1}: ${slide.label}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      isActive
-                        ? "w-8 bg-[#60A5FA]"
-                        : "w-3 bg-white/30 hover:bg-white/60"
-                    }`}
-                  />
-                );
-              })}
+            <div>
+              <p className="font-display text-2xl font-extrabold text-[#60A5FA] sm:text-3xl">
+                <CountUpMetric end={1.2} decimals={1} prefix="< " suffix="s" />
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-[#CBD5E1]">
+                Load Speed SLA
+              </p>
+            </div>
+            <div>
+              <p className="font-display text-2xl font-extrabold text-[#34D399] sm:text-3xl">
+                <CountUpMetric end={30} prefix="< " suffix="s" />
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-[#CBD5E1]">
+                CRM Lead Routing
+              </p>
             </div>
           </div>
         </div>
